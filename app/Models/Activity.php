@@ -10,4 +10,21 @@ class Activity extends Model
 {
     return $this->belongsTo(LearningDomain::class);
 }
+protected $fillable = [
+    'learning_domain_id',
+    'title',
+    'title_ar',
+    'description',
+    'type',
+    'difficulty',
+    'is_active',
+];
+
+protected function casts(): array
+{
+    return [
+        'is_active' => 'boolean',
+        'content_json' => 'array',
+    ];
+}
 }

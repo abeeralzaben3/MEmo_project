@@ -8,6 +8,8 @@ class LearningDomain extends Model
 {
     public function activities(): HasMany
 {
+    
     return $this->hasMany(Activity::class);
 }
+protected $fillable = ['name', 'name_ar', 'skill_type', 'description'];
 }

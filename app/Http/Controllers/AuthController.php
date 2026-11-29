@@ -6,11 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Http\RedirectResponse;
 
 class AuthController extends Controller
 {
-  public function login(Request $request): JsonResponse
-{
+public function login(Request $request): JsonResponse|RedirectResponse{
     $credentials = $request->validate([
         'email' => ['required', 'email', 'max:150'],
         'password' => ['required', 'string', 'max:72'],
@@ -27,17 +27,24 @@ class AuthController extends Controller
 
     $request->session()->regenerate();
 
+   if ($request->expectsJson()) {
     return response()->json(['message' => 'Logged in.']);
 }
-         public function logout(Request $request): JsonResponse
-    {
-        Auth::logout();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+return redirect()->route('admin.dashboard');
+}
+        public function logout(Request $request): JsonResponse|RedirectResponse
+{
+    Auth::logout();
 
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    if ($request->expectsJson()) {
         return response()->json(['message' => 'Logged out.']);
     }
 
+    return redirect()->route('login');
+}
 
 }
