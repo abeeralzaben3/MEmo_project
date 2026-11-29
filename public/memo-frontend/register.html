@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Remove this policy when connecting the form to Laravel. -->
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <title>Register | MEMO</title>
+  @vite(['resources/css/style.css', 'resources/js/script.js'])
+</head>
+<body class="register">
+  <header><a class="brand" href="welcome.html">✦ MEMO</a></header>
+
+  <main class="layout">
+    <section aria-labelledby="title">
+      <h1 id="title">Register</h1>
+      <p>Enter the following details.</p>
+
+      <!-- Add the Laravel action and CSRF token here during integration. -->
+      <form method="post" data-preview>
+        <div class="server-errors" role="alert" hidden></div>
+
+        <div class="fields">
+          <div>
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name" autocomplete="name"
+              maxlength="150" required>
+          </div>
+
+          <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username"
+              maxlength="100" required>
+          </div>
+
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+              maxlength="150" required>
+          </div>
+
+          <div>
+            <label for="phone">Phone number (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel"
+              maxlength="20">
+          </div>
+
+          <div class="wide">
+            <label for="role">Account type</label>
+            <select id="role" name="role" required>
+              <option value="" disabled selected>Choose an account type</option>
+              <option value="parent">Parent</option>
+              <option value="specialist">Specialist</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <div class="password">
+              <input id="password" name="password" type="password"
+                autocomplete="new-password" required>
+              <button type="button" data-toggle="password"
+                aria-controls="password" aria-pressed="false"
+                aria-label="Show password" hidden>Show</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="password_confirmation">Confirm password</label>
+            <div class="password">
+              <input id="password_confirmation" name="password_confirmation"
+                type="password" autocomplete="new-password" required>
+              <button type="button" data-toggle="password_confirmation"
+                aria-controls="password_confirmation" aria-pressed="false"
+                aria-label="Show password confirmation" hidden>Show</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="primary" type="submit">Register</button>
+        <p class="status" role="status"></p>
+      </form>
+
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </section>
+
+    <div class="art" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
