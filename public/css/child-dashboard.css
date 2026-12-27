@@ -1,0 +1,185 @@
+.memo-child-dashboard {
+    --memo-primary: #500071;
+    --memo-text: #302638;
+    --memo-muted: #65556f;
+    --memo-easing: cubic-bezier(.22, 1, .36, 1);
+    color: var(--memo-text);
+    min-height: 100vh;
+    font: 400 16px/1.5 Nunito, system-ui, sans-serif;
+}
+.memo-dashboard { max-width: 1480px; margin: auto; padding: clamp(16px, 3vw, 46px); }
+.memo-welcome { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.memo-child-dashboard .memo-welcome h1 { font: 800 clamp(30px, 4vw, 48px)/1.07 "Baloo 2", Nunito, sans-serif; letter-spacing: -.015em; }
+.memo-child-name { color: #7058be; font-family: "Baloo 2", Cairo, Nunito, sans-serif; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .memo-child-name {
+        background: linear-gradient(100deg, #874cb9, #6953b5 45%, #2869c9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+@media (forced-colors: active) {
+    .memo-child-name { -webkit-text-fill-color: currentColor; }
+}
+.memo-welcome p { margin-top: 5px; font-size: clamp(16px, 2vw, 20px); color: var(--memo-muted); }
+.memo-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.82fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.memo-dashboard-column { display: grid; gap: 20px; min-width: 0; }
+.memo-glass-card {
+    --memo-card-glow: #a88cc64d;
+    min-width: 0;
+    padding: clamp(17px, 2.2vw, 28px);
+    border: 1.5px solid #fffffff5;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 95% 85%, var(--memo-card-accent, #e6d3f65c), transparent 76%),
+        linear-gradient(145deg, #faf4fce0 0%, #efe2f5b8 48%, #dac3e9ad 100%);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: inset 0 2px 5px #fffffff5, inset 0 -1px 5px #ffffff9e,
+        0 0 0 1px #8f67b01a, 0 8px 22px #63398622;
+    transition: box-shadow 350ms var(--memo-easing), transform 350ms var(--memo-easing);
+}
+.memo-glass-card h2 { font-size: 1.2rem; font-weight: 800; }
+.memo-glass-card h2 .memo-3d-icon { width: 30px; height: 30px; object-fit: contain; vertical-align: middle; margin-inline-end: .25rem; }
+.memo-stat > .memo-3d-icon { display: block; width: 44px; height: 44px; object-fit: contain; }
+.memo-glass-card h2 i { margin-inline-end: .25rem; color: #654082; }
+.memo-glass-card p { margin-top: 7px; color: var(--memo-muted); }
+.memo-adventure-card { --memo-card-accent: #eee1fc7a; }
+.memo-planner { --memo-card-accent: #eee2fa96; }
+.memo-stat-pair > :first-child { --memo-card-accent: #e1edff96; }
+.memo-stat-pair > :last-child { --memo-card-accent: #bce8d8a6; --memo-card-glow: #73b8964d; }
+.memo-stat-wide { --memo-card-accent: #ffe8b2aa; --memo-card-glow: #dcb66b52; }
+.memo-session-card { --memo-card-accent: #c5ddffa6; --memo-card-glow: #87a9db58; }
+.memo-achievement-card { --memo-card-accent: #f8d9cf86; --memo-card-glow: #d4a6ae4d; }
+.memo-child-profile { --memo-card-accent: #e4d4f783; }
+.memo-adventure-card {
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    align-items: center;
+    gap: 32px;
+    min-height: 370px;
+    padding: clamp(25px, 3vw, 44px);
+}
+.memo-adventure-content { min-width: 0; }
+.memo-adventure-content h2 { font: 800 clamp(27px, 3.4vw, 47px)/1.04 "Baloo 2", Nunito, sans-serif; margin-top: 10px; }
+.memo-adventure-content .memo-adventure-label { font-weight: 800; color: #654082; text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; }
+.memo-adventure-content progress { display: block; border: 0; border-radius: 100px; overflow: hidden; width: 100%; height: 12px; margin: 20px 0 4px; background: #fff9; accent-color: #7542a1; }
+.memo-adventure-content progress::-webkit-progress-bar { background: #fff9; }
+.memo-adventure-content progress::-webkit-progress-value { background: #7542a1; border-radius: inherit; }
+.memo-adventure-content progress::-moz-progress-bar { background: #7542a1; border-radius: inherit; }
+.memo-adventure-character { display: grid; place-items: center; min-width: 0; }
+.memo-adventure-character img { display: block; width: 100%; max-width: 340px; height: auto; object-fit: contain; }
+.memo-child-dashboard .memo-child-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 8px 17px; border-radius: 999px; border: 1px solid #fff;
+    background: linear-gradient(150deg, #fff, #efe3f9); color: var(--memo-primary);
+    box-shadow: 0 3px 0 #d0b9e2, 0 5px 13px #9775b521;
+    font: 800 .9rem/1.2 Nunito, sans-serif; cursor: pointer;
+    transition: transform 220ms var(--memo-easing), box-shadow 220ms var(--memo-easing);
+}
+.memo-child-dashboard .memo-child-primary { background: var(--memo-primary); color: #fff; border-color: var(--memo-primary); box-shadow: 0 3px 0 #37004e; }
+.memo-adventure-content .memo-child-action, .memo-session-card .memo-child-action { margin-top: 14px; }
+.memo-stat-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.memo-stat { display: grid; gap: 4px; }
+.memo-stat i { justify-self: start; font-size: 1.75rem; color: #654082; }
+.memo-stat-pair > :last-child i { color: #297050; }
+.memo-session-card h2 i { color: #355e8a; }
+.memo-stat strong { font-size: 1.5rem; line-height: 1.2; }
+.memo-stat-wide { grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+.memo-glass-card i.memo-gold { color: #8a5508; }
+.memo-achievement-card { display: flex; flex-direction: column; min-height: 200px; gap: 4px; }
+.memo-achievement-card details { align-self: flex-start; margin-top: auto; padding-top: 16px; }
+.memo-child-action:is(summary) { list-style: none; }
+.memo-child-action:is(summary)::-webkit-details-marker { display: none; }
+.memo-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(2px, .5vw, 8px); margin-top: 15px; }
+.memo-week button { display: grid; place-items: center; padding: 6px 0; min-height: 52px; border: 1px solid transparent; background: transparent; color: var(--memo-text); border-radius: 14px; cursor: pointer; }
+.memo-week button span { font-size: .77rem; }
+.memo-week button[aria-pressed="true"] { border-color: #fff; background: #e2ccf4; color: #500071; box-shadow: inset 0 2px 4px #fff, 0 3px 8px #65408235; }
+.memo-week button[aria-pressed="true"] strong { text-decoration: underline; text-underline-offset: 3px; }
+.memo-planner-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.memo-checklist { list-style: none; padding: 0; margin: 4px 0 0; }
+.memo-checklist-row { display: grid; grid-template-columns: 21px 34px minmax(0, 1fr) auto; align-items: center; gap: 9px; min-height: 64px; padding: 8px 0; border-bottom: 1px solid #cdbbdc8c; }
+.memo-activity-symbol {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #ebdcfa;
+    color: #69428a;
+    font-size: 1.25rem;
+}
+.memo-tone-teal { background: #d7f3e9; color: #226b57; }
+.memo-tone-blue { background: #dcecfb; color: #2c5c91; }
+.memo-tone-rose { background: #f8dfec; color: #94416e; }
+.memo-checklist-row strong, .memo-checklist-row small { display: block; overflow-wrap: anywhere; }
+.memo-checklist-row small { color: var(--memo-muted); }
+.memo-completion { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid #8b6aa7; border-radius: 50%; }
+.memo-completion.memo-done { background: #7542a1; color: #fff; border-color: #7542a1; }
+.memo-done-label { display: inline-flex; align-items: center; gap: 5px; color: #42734f; font-weight: 800; }
+.memo-expandable { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: grid-template-rows 400ms var(--memo-easing), opacity 260ms ease, transform 350ms var(--memo-easing), visibility 0s linear 400ms; }
+.memo-expandable.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.memo-expandable-inner { min-height: 0; overflow: hidden; }
+.memo-inline-status:empty { display: none; }
+.memo-child-profile { margin-top: 20px; }
+.memo-interactive-card { position: relative; isolation: isolate; overflow: hidden; }
+.memo-interactive-card, .memo-week button { cursor: pointer; }
+.memo-card-link::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
+.memo-interactive-card:focus-within { outline: 2px solid #500071; outline-offset: 3px; }
+.memo-interactive-card::before { content: ""; position: absolute; z-index: -1; top: -30px; right: -30px; width: 72px; height: 72px; border-radius: 50%; background: #cbb3e733; transform: scale(0); }
+.memo-interactive-card.is-revealing::before { animation: memo-card-reveal 440ms var(--memo-easing); }
+@keyframes memo-card-reveal {
+    0% { transform: scale(0); opacity: 1; }
+    65% { transform: scale(10); opacity: 1; }
+    100% { transform: scale(12); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .memo-welcome, .memo-glass-card { animation: memo-dashboard-enter 400ms var(--memo-easing) both; }
+    .memo-dashboard-column > :nth-child(2) { animation-delay: 65ms; }
+    .memo-dashboard-column > :nth-child(3) { animation-delay: 100ms; }
+    .memo-dashboard-column > :nth-child(4) { animation-delay: 135ms; }
+    .memo-adventure-content progress::-webkit-progress-value { transform-origin: left; animation: memo-progress-grow 650ms var(--memo-easing) both; }
+    .memo-adventure-content progress::-moz-progress-bar { transform-origin: left; animation: memo-progress-grow 650ms var(--memo-easing) both; }
+    .memo-week button { transition: background-color 180ms ease, box-shadow 180ms ease; }
+    .memo-activity-symbol, .memo-glass-card .memo-3d-icon {
+        transition: translate 200ms var(--memo-easing), scale 200ms var(--memo-easing);
+    }
+}
+@keyframes memo-dashboard-enter {
+    from { opacity: .65; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes memo-progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@media (hover: hover) {
+    .memo-glass-card:hover { transform: translateY(-3px) scale(1.02); box-shadow: inset 0 2px 10px white, 0 0 24px 3px var(--memo-card-glow), 0 12px 28px var(--memo-card-glow); }
+    .memo-child-action:enabled:hover, a.memo-child-action:hover, summary.memo-child-action:hover { transform: translateY(-2px); }
+    .memo-child-dashboard .memo-child-action:hover { box-shadow: 0 4px 0 #d0b9e2, 0 0 18px 3px var(--memo-card-glow, #ad82cd66); }
+    .memo-week button:not([aria-pressed="true"]):hover { background: #f3e9fa; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .memo-checklist-row:hover .memo-activity-symbol,
+    .memo-glass-card:hover > h2 > .memo-3d-icon,
+    .memo-stat:hover > .memo-3d-icon { translate: 0 -2px; scale: 1.06; }
+}
+.memo-child-dashboard .memo-interactive-card:active { transform: scale(.99); }
+.memo-child-dashboard .memo-child-action:active { transform: translateY(1px) scale(.98); box-shadow: 0 1px 0 #d0b9e2, 0 0 20px var(--memo-card-glow, #ad82cd66); }
+.memo-child-dashboard .memo-child-primary:hover { box-shadow: 0 4px 0 #37004e, 0 0 18px #9840c36e; }
+.memo-child-dashboard .memo-child-primary:active { box-shadow: 0 1px 0 #37004e, 0 0 20px #9840c36e; }
+@media (max-width: 930px) { .memo-dashboard-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 510px) {
+    .memo-adventure-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .memo-adventure-character img { max-width: 190px; }
+    .memo-checklist-row { grid-template-columns: 20px 28px minmax(0, 1fr) auto; gap: 5px; }
+    .memo-activity-symbol { width: 28px; height: 28px; }
+    .memo-checklist-row .memo-child-action { padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .memo-glass-card, .memo-expandable, .memo-child-action, .memo-interactive-card::before { transition: none; animation: none; }
+    .memo-interactive-card.is-revealing::before { animation: none; }
+    .memo-child-dashboard :is(.memo-glass-card, .memo-child-action):is(:hover, :active) { transform: none; }
+}
+

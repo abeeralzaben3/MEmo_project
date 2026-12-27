@@ -1,0 +1,31 @@
+.session-page,.session-pair,.session-next { display:grid; gap:22px; min-width:0 }
+.session-page { grid-template-columns:minmax(0,1fr) }
+.session-page h1 { font:800 clamp(32px,4vw,50px)/1.1 "Baloo 2",Nunito,sans-serif }
+.session-pair { grid-template-columns:minmax(0,1fr) }
+.session-page .session-next { gap:14px; grid-template-rows:auto 1fr auto }
+.session-art { display:block; width:100%; height:clamp(194px,22vw,320px); border-radius:20px; object-fit:contain; align-self:center }
+.session-art { object-fit:cover; object-position:center 43% }
+.memo-child-portal .memo-dashboard.session-page .session-next { --surface:#cfe3ff }
+.memo-child-portal .memo-dashboard.session-page .session-schedule { --surface:#ffe7c5 }
+.memo-child-portal .memo-dashboard.session-page .session-history { --surface:#c5f2df }
+.session-line { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between }
+.session-entry { border-radius:18px; padding:12px; background:#ffffffbc; margin-block:12px; overflow-wrap:anywhere }
+.session-entry div { flex:1; min-width:120px }
+.session-feature .memo-child-action { width:100%; margin-top:14px }
+.session-star { display:grid; justify-items:center; font-weight:800; font-size:.84rem }
+.session-star svg { width:34px; height:34px; stroke:#ab6600; stroke-width:1.5; stroke-linejoin:round }
+.session-schedule .memo-week a[aria-current] .progress-dot { background:white }
+.session-schedule .memo-journal-calendar { margin-block:16px }
+.session-schedule .progress-dot { display:block; width:7px; height:7px; border-radius:50%; background:#7209bc }
+.session-schedule .memo-week a[aria-current] { background:#7738b6; color:white }
+@media (max-width:700px) {
+    .session-pair { grid-template-columns:minmax(0,1fr) }
+    .session-page .session-schedule .memo-journal-calendar { grid-template-columns:1fr 1fr; gap:6px; padding:6px }
+    .session-schedule .memo-week { grid-column:1/-1; grid-row:1; gap:2px }
+    .session-schedule .memo-week a { font-size:.75rem }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .memo-child-portal .session-page .memo-glass-card:not(.memo-journal-calendar):hover { transform:translateY(-2px) scale(1.003) }
+}
+.session-page .memo-journal-heading {margin:0}
+.session-page .memo-journal-heading img {flex:none}

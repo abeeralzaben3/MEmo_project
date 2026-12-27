@@ -1,0 +1,150 @@
+body.memo-workspace.admin-reference {
+    --paper: #f7f7fb;
+    --line: var(--border);
+    --lavender: var(--hover);
+    --purple: var(--brand);
+    --ink: #242138;
+    --muted: #64748b;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, sans-serif;
+}
+
+.admin-reference .admin-sidebar.sp-sidebar {
+    position: static;
+    inset: auto;
+    width: auto;
+    padding: 24px 16px;
+    gap: 0;
+    overflow: visible;
+}
+.admin-reference .admin-sidebar nav { display: block; }
+.admin-reference .admin-sidebar nav .admin-nav-link {
+    padding: 10px 12px;
+    min-height: 38px;
+    gap: 8px;
+    color: var(--brand);
+    border-radius: 8px;
+    box-shadow: none;
+    font-size: 1em;
+    font-weight: 600;
+}
+.admin-reference .admin-sidebar nav :is(.admin-nav-link:hover, [aria-current="page"]) { background: var(--hover); }
+.admin-reference .admin-sidebar nav .sp-nav-glyph { flex: 0 0 18px; width: 18px; height: 18px; }
+.admin-reference .admin-sidebar .sp-sidebar-footer {
+    padding-top: 8px;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 0;
+}
+.admin-reference .admin-sidebar .sp-sidebar-footer .sp-avatar { background: var(--brand); color: #fff; }
+.admin-reference .admin-workspace.sp-work-area { margin: 0; }
+.admin-reference .admin-header.sp-topbar {
+    position: relative;
+    min-height: 64px;
+    padding: 10px clamp(16px, 2vw, 32px);
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.admin-reference .admin-breadcrumb.sp-breadcrumb { align-items: baseline; gap: 10px; margin-inline-end: auto; font-size: 1em; }
+.admin-reference .admin-breadcrumb.sp-breadcrumb a { display: inline; color: #64748b; }
+.admin-reference .admin-breadcrumb.sp-breadcrumb > span { display: inline; }
+.admin-reference .admin-header-actions.sp-top-actions { gap: 12px; margin: 0; }
+.admin-reference .notification-trigger .sp-icon { width: 18px; height: 18px; }
+.admin-reference .notification-trigger .sp-count { top: 0; right: 0; }
+.admin-reference .sp-menu-panel strong { display: inline; }
+.admin-reference .workspace-account-trigger {
+    align-items: center;
+    min-height: 40px;
+    padding-inline: 6px;
+    border-radius: 8px;
+    color: var(--brand);
+    font-weight: 600;
+}
+.admin-reference .workspace-account-trigger:hover { background: var(--hover); }
+.admin-reference .workspace-account-name { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-reference .admin-content > .sp-main { padding: 0; margin: 0; max-width: none; }
+.admin-reference .sp-main h1 { color: var(--brand); font-size: 1.8rem; font-weight: 700; line-height: 1.5; letter-spacing: normal; }
+.admin-reference .sp-main h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: normal; }
+.admin-reference .sp-page-heading p { margin: 6px 0 0; }
+.admin-reference .sp-card { border-color: var(--border); border-radius: 14px; background: var(--surface); box-shadow: none; }
+.admin-reference .sp-card-pad { padding: 20px; }
+.admin-reference .sp-button { min-height: 38px; padding: 8px 12px; border-radius: 9px; font-weight: 600; }
+.admin-reference :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+.memo-dashboard-page.admin-reference .sp-page-heading { margin: 0; }
+.memo-dashboard-page.admin-reference .sp-dashboard-stack { margin-top: 24px; gap: 24px; }
+.memo-dashboard-page.admin-reference .sp-main:has(.family-dashboard-metrics) { gap: 24px; }
+.memo-dashboard-page.admin-reference :is(.sp-kpi-grid, .family-dashboard-metrics) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.memo-dashboard-page.admin-reference :is(.sp-kpi, .family-kpi) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+}
+.memo-dashboard-page.admin-reference :is(.sp-kpi h2, .family-kpi > div) { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.memo-dashboard-page.admin-reference :is(.sp-kpi strong, .family-kpi > strong) { color: var(--brand); font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+.memo-dashboard-page.admin-reference .sp-kpi .sp-button { font-size: inherit; min-height: 38px; margin-top: auto; }
+.memo-dashboard-page.admin-reference .family-kpi .sp-metric-icon { width: auto; height: auto; flex: 0 0 18px; background: transparent; }
+.memo-dashboard-page.admin-reference :is(.sp-dashboard-panels, .family-overview-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+}
+.memo-dashboard-page.admin-reference .sp-section-heading { gap: 12px; }
+
+@media (max-width: 1200px) {
+    .memo-dashboard-page.admin-reference :is(.sp-kpi-grid, .family-dashboard-metrics) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 950px) {
+    .memo-dashboard-page.admin-reference :is(.sp-dashboard-panels, .family-overview-grid) { grid-template-columns: minmax(0, 1fr); }
+    .memo-dashboard-page.admin-reference :is(.sp-kpi-grid, .family-dashboard-metrics) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-reference .workspace-account-name { display: none; }
+}
+@media (max-width: 700px) {
+    .admin-reference .admin-sidebar.sp-sidebar {
+        position: static;
+        display: block;
+        width: auto;
+        padding: 12px;
+        box-shadow: none;
+    }
+    .admin-reference .admin-sidebar nav {
+        display: flex;
+        overflow: auto;
+        white-space: nowrap;
+    }
+    .admin-reference .admin-sidebar nav .admin-nav-link { flex-shrink: 0; }
+    .admin-reference .admin-sidebar .sp-sidebar-footer { display: none; }
+    .admin-reference .admin-header.sp-topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 12px;
+    }
+    .admin-reference .admin-breadcrumb.sp-breadcrumb { grid-area: 1 / 1; min-width: 0; }
+    .admin-reference .admin-breadcrumb.sp-breadcrumb { flex-wrap: nowrap; white-space: nowrap; }
+    .admin-reference .admin-breadcrumb.sp-breadcrumb a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .admin-reference .admin-header-actions.sp-top-actions { grid-area: 1 / 2; justify-self: end; }
+    .admin-reference .workspace-account-trigger > span:last-child { display: none; }
+    .admin-reference :is(.family-global-search, .sp-workspace-search) {
+        grid-area: 2 / 1 / 3 / -1;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+    .admin-reference .admin-header:has(.family-context) .family-global-search { grid-area: 2 / 1; }
+    .admin-reference .family-context { grid-area: 2 / 2; }
+    .admin-reference .family-context summary { min-height: 36px; gap: 6px; padding: 5px 8px; flex-wrap: nowrap; }
+    .admin-reference :is(.family-search-field, .sp-search-field) input { min-height: 36px; height: 36px; }
+    .admin-reference .sp-search-field .sp-search-icon { top: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .admin-reference .admin-nav-link { transition: none; }
+}

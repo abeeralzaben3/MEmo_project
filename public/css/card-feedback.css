@@ -1,0 +1,22 @@
+/* Only the innermost card under the pointer gets the highlight. */
+.memo-activity--math, .family-kpi-stars { --card-tone: #dc9421; }
+.memo-activity--care { --card-tone: #259f74; }
+body :is(.memo-glass-card, .learning-card, .progress-row, .memo-activity,
+          .sp-card, .family-space-card, .dashboard-panel, .dashboard-metric) {
+    --feedback-color: var(--card-tone, #9266be);
+    --feedback-shadow: inset 0 0 0 2px color-mix(in srgb, var(--feedback-color) 55%, white),
+        0 5px 18px color-mix(in srgb, var(--feedback-color) 45%, transparent);
+
+    &:not(:has(:is(.memo-glass-card, .learning-card, .progress-row, .memo-activity,
+                   .sp-card, .family-space-card, .dashboard-panel, .dashboard-metric):is(:hover, :active))) {
+        @media (hover: hover) {
+            &:hover {
+                box-shadow: var(--feedback-shadow), inset 0 0 0 100vmax color-mix(in srgb, var(--feedback-color) 8%, transparent);
+            }
+        }
+        &:active {
+            box-shadow: var(--feedback-shadow), inset 0 0 0 100vmax color-mix(in srgb, var(--feedback-color) 19%, transparent);
+        }
+    }
+    &:focus-visible { box-shadow: var(--feedback-shadow); }
+}

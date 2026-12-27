@@ -1,0 +1,88 @@
+* { box-sizing:border-box }
+body {
+    margin:0;
+    background:#faf9fd;
+    color:#38154e;
+    font:400 16px/1.55 "Plus Jakarta Sans", Cairo, sans-serif;
+    min-height:100dvh;
+    display:grid;
+    grid-template-rows:auto 1fr;
+    justify-items:center;
+    align-items:center;
+}
+main { width:min(790px,92%); padding:10px 0 24px; text-align:center; overflow-wrap:anywhere }
+.family-top {
+    width:min(1240px,92%); margin-top:clamp(16px,2vw,30px);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.memo-brand { font-size:1.95rem; font-weight:900; letter-spacing:-.07em; color:#6815bc; line-height:1 }
+.memo-brand span { color:#ad7aeb }
+.family-top form { position:relative }
+.family-top [role=status]:not(:empty) {
+    position:absolute; right:0; top:100%; width:min(270px,85vw); z-index:2;
+    padding:10px; background:white; color:#992448; border-radius:16px;
+}
+.family-label { color:#693893; font-weight:750; font-size:.95rem }
+.family-label span { color:#eca329; font-size:1.25em; margin-right:6px }
+h1,h2,p { margin:0 }
+h1 { margin:8px 0; font-size:clamp(32px,5vw,56px); letter-spacing:-.055em; line-height:1.15 }
+h1 bdi { color:#6815bc }
+h2 { font-size:28px; letter-spacing:-.04em }
+p { color:#494052 }
+main > p { font-size:clamp(1rem,1.45vw,1.22rem); line-height:1.65 }
+button,a { color:inherit; font:inherit; font-weight:800; cursor:pointer; text-decoration:none; border:0; background:none }
+:is(a,button):focus-visible { outline:3px solid #8131cf; outline-offset:4px }
+.spaces { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin:20px auto 0 }
+.card {
+    display:flex;
+    position:relative;
+    flex-direction:column;
+    align-items:center;
+    padding:26px;
+    border-radius:32px;
+    border:2px solid white;
+    background:#f2ebff;
+    box-shadow:0 14px 32px #46127716,0 4px 0 #e2d2fa;
+    font-weight:500;
+    cursor:pointer;
+}
+.child { background:#fff5dd; box-shadow:0 14px 32px #88501214,0 4px 0 #ffe1a0 }
+.card svg { width:min(150px,70%); aspect-ratio:1; border-radius:50%; outline:5px solid #ffffffcf; margin-bottom:20px; overflow:hidden }
+.card p { max-width:31ch; margin:6px auto 24px }
+.card :is(span,a,button) { margin-top:auto; padding:14px 22px; background:#6815bc; color:white; font-weight:800; border-radius:40px; width:min(100%,260px) }
+.child :is(a,button) { background:#ffda71; color:#38154e }
+.child :is(a,button)::after { content:""; position:absolute; inset:0; border-radius:32px }
+.card:is(:hover,:focus-within) { border-color:#a879e7; box-shadow:0 20px 40px #46127722 }
+.child:is(:hover,:focus-within) { border-color:#efb33f; box-shadow:0 20px 40px #ac741627 }
+.family-top button {
+    display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:9px 20px;
+    border:1px solid #ded2f1; background:white; color:#573576; border-radius:25px;
+    font-size:15px; font-weight:700; box-shadow:0 4px 12px #38154e09;
+}
+.family-top button:is(:hover,:focus-visible) { color:#992448; background:#fff3f6; border-color:#f1b7c9 }
+.family-top button:disabled { opacity:.6; cursor:wait }
+@media(prefers-reduced-motion:no-preference) {
+    .family-top button { transition:color .2s, background .2s, border-color .2s }
+}
+dialog { width:min(420px,92%); max-height:80dvh; padding:26px; border:0; border-radius:26px; color:inherit; box-shadow:0 20px 70px #38154e30 }
+dialog::backdrop { background:#28103675; backdrop-filter:blur(5px) }
+dialog button[aria-label] { float:right; font-size:24px; width:40px; height:40px; border-radius:50%; background:#f2ebff }
+dialog .profile { width:100%; display:flex; align-items:center; gap:14px; margin-top:14px; border-radius:18px; padding:12px; background:#f7f2ff; overflow-wrap:anywhere }
+dialog .profile span { display:grid; place-items:center; flex:none; width:44px; height:44px; background:#6815bc; color:white; border-radius:50% }
+dialog .profile:hover { background:#eee1ff }
+@media(prefers-reduced-motion:no-preference) {
+    .card { transition:transform .32s ease, border-color .25s, box-shadow .25s }
+    .card:is(:hover,:focus-within) { transform:scale(1.04) }
+    .card:active { transform:scale(.98) rotate(1deg); transition-duration:80ms }
+}
+@media(max-width:680px) {
+    .spaces { grid-template-columns:1fr; max-width:360px; gap:22px; margin:24px auto 0 }
+    .card { padding:20px }
+    .card svg { width:96px; margin-bottom:12px }
+    .card p { margin-bottom:15px; font-size:15px }
+    h2 { font-size:24px }
+    main { padding:20px 0 }
+}
+
+.card.child form { margin-top:auto; width:100% }
+.card.child button { overflow-wrap:anywhere }

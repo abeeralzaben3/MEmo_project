@@ -1,0 +1,20 @@
+.session-rating fieldset { min-width:0; border:0; margin:14px 0; padding:0 }
+.session-rating legend { font-size:1.1rem; font-weight:800 }
+.session-rating output { display:block; margin-top:10px }
+.rating-stars { display:flex; max-width:260px }
+.rating-stars label { position:relative; flex:1; min-width:0; min-height:44px; display:grid; place-items:center; cursor:pointer }
+.rating-stars input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:inherit }
+.session-rating .rating-stars svg { width:min(100%,40px); height:40px; fill:transparent; stroke:#a05a00; stroke-linejoin:round; stroke-width:1.5; pointer-events:none }
+.rating-stars label:has(:focus-visible) { outline:2px solid #530b95; border-radius:8px }
+.rating-stars:not(:has(label:hover input:enabled)) label:is(:has(input:checked),:has(~ label input:checked)) svg,
+.rating-stars label:is(:has(~ label:hover input:enabled),:hover:has(input:enabled)) svg {
+    fill:#ffbe17; stroke:#bf7200; filter:drop-shadow(0 2px 4px #ffa60070);
+}
+@media(prefers-reduced-motion:no-preference) {
+    .rating-stars svg { transition:fill .15s,transform .16s,filter .15s; transition-delay:calc(var(--order) * 22ms) }
+    .rating-stars label:hover svg { transform:scale(1.1) }
+    .rating-stars input:checked + svg { animation:star-pop .28s ease-out }
+    [data-selected-session] { animation:session-glow 2s ease-out }
+    @keyframes star-pop { 50% { transform:scale(1.18) } }
+    @keyframes session-glow { 25% { box-shadow:0 0 0 3px #fbbb57,0 0 18px #ea9d4677 } }
+}

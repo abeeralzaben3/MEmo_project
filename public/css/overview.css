@@ -1,0 +1,75 @@
+/* Shared layout for the parent and specialist home screens. */
+.memo-dashboard-page.admin-reference {
+    --brand:#6815bc;
+    --purple:#6815bc;
+    --muted:#655b72;
+    --border:#eae4f2;
+    --lavender:#f1e8ff;
+}
+.memo-dashboard-page .admin-content { background:#faf9fd }
+.memo-dashboard-page.admin-reference .admin-content > .sp-main {
+    max-width:1220px; margin-inline:auto; display:grid; grid-template-columns:minmax(0,1fr); gap:20px;
+}
+.memo-dashboard-page.admin-reference .sp-main h1 {
+    font-size:clamp(1.55rem,2.3vw,2.1rem); color:#38154e; letter-spacing:-.04em; line-height:1.25; overflow-wrap:anywhere;
+}
+.memo-dashboard-page .sp-main h1 bdi { color:#6815bc; letter-spacing:normal }
+.memo-dashboard-page.admin-reference .sp-page-heading { flex-wrap:wrap; align-items:center; gap:14px }
+.memo-dashboard-page.admin-reference .sp-dashboard-stack { margin:0; gap:20px }
+.memo-dashboard-page.admin-reference .sp-main .sp-button { border-radius:24px; min-height:40px; padding-inline:16px }
+.memo-dashboard-page.admin-reference .sp-main .sp-primary { background:#6815bc; color:white; border-color:#6815bc }
+.memo-dashboard-page.admin-reference .sp-main .sp-primary:hover { background:#50108e }
+.memo-dashboard-page.admin-reference .sp-main .sp-card {
+    background:white; border:1px solid #eae4f2; border-radius:22px; min-width:0;
+    box-shadow:0 5px 18px #38154e06; overflow-wrap:anywhere;
+}
+.memo-dashboard-page.admin-reference .sp-main h2 { font-size:1.08rem; color:#38154e; font-weight:750 }
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi-grid,.family-dashboard-metrics) {
+    grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;
+}
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi) {
+    min-height:0; padding:17px 20px; gap:8px; text-decoration:none; border-color:transparent;
+    background:#ede5fc; justify-content:space-between; box-shadow:none;
+}
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi):nth-child(2) { background:#fff0d6 }
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi):nth-child(3) { background:#dcf5eb }
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi):nth-child(4) { background:#e4edff }
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi):hover { border-color:#bc95e3 }
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi h2,.family-kpi > div) { font-size:.89rem; color:#554762; line-height:1.35; font-weight:650 }
+.memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi) strong { color:#38154e; line-height:1.1; font-size:1.85rem }
+.memo-dashboard-page .family-child-picker:empty { display:none }
+.memo-dashboard-page .family-overview-grid .family-card-empty { min-height:0; padding:12px 0; background:none; border:none; color:#655b72 }
+.memo-dashboard-page .family-overview-grid .family-card-empty svg { display:none }
+.memo-dashboard-page .family-more { grid-column:1 / -1 }
+.memo-dashboard-page .family-more summary { cursor:pointer; color:#6815bc; font-weight:700; padding:12px 0 }
+.family-more-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.memo-dashboard-page .family-start { display:flex; align-items:center; justify-content:space-around; gap:20px }
+.memo-dashboard-page .family-start p { max-width:40ch; color:#655b72 }
+.memo-dashboard-page .family-start svg { width:min(42%,380px) }
+.memo-dashboard-page .sp-progress-card .sp-chart-group div { height:150px }
+.memo-dashboard-page .sp-main .sp-section-heading { flex-wrap:wrap }
+.memo-dashboard-page .sp-session-feature { align-content:center }
+@media(max-width:1150px) {
+    .memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi-grid,.family-dashboard-metrics) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:740px) {
+    .memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi,.family-kpi) { padding:14px }
+    .memo-dashboard-page.admin-reference .sp-main :is(.sp-kpi-grid,.family-dashboard-metrics) { gap:10px }
+    .memo-dashboard-page .family-start { flex-direction:column-reverse }
+    .memo-dashboard-page .family-start svg { width:80% }
+    .family-more-grid { grid-template-columns:minmax(0,1fr) }
+    .memo-dashboard-page .sp-session-feature { order:-1 }
+    .memo-dashboard-page .sp-main .sp-card-pad { padding:16px }
+    .memo-dashboard-page .sp-main .memo-actions { flex-wrap:wrap }
+    .memo-dashboard-page .sp-main .family-kpi .sp-metric-icon { display:none }
+}
+
+.memo-dashboard-page .sp-main :is(.sp-page-heading > div,.sp-list-row > div,.family-preview-copy,.sp-progress-card) { min-width:0; overflow-wrap:anywhere }
+.memo-dashboard-page .sp-main .sp-progress-card:not(:has(.sp-chart)) .sp-progress-key { display:none }
+.memo-dashboard-page .sp-main .sp-session-feature { align-self:stretch; justify-content:center }
+.memo-dashboard-page .sp-main .sp-session-feature h2 { margin:0 }
+.memo-dashboard-page .family-context summary span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:14rem }
+@media(max-width:540px) {
+    .memo-dashboard-page .sp-main .sp-list-row { flex-wrap:wrap }
+    .memo-dashboard-page .sp-main .memo-actions .sp-button { padding-inline:12px; font-size:.85rem }
+}

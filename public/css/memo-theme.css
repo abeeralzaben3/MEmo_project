@@ -1,0 +1,42 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body.memo-workspace {
+    --paper: #F8F7FC;
+    --line: #EBE5F5;
+    --lavender: #F5EEFA;
+    --purple: #500071;
+    --gold: #FFB800;
+    --emerald: #10B981;
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+.memo-workspace:lang(ar) { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
+.memo-workspace .sp-sidebar {
+    background: #fff;
+    color: var(--ink);
+    border-inline-end: 1px solid var(--line);
+    gap: 1rem;
+}
+.memo-workspace .memo-brand, .memo-workspace .memo-brand__mark { color: var(--purple); }
+.memo-workspace .sp-sidebar nav a { color: var(--muted); }
+.memo-workspace .sp-sidebar nav a:hover,
+.memo-workspace .sp-sidebar nav a[aria-current] { background: var(--lavender); color: var(--purple); }
+.memo-workspace .sp-sidebar .sp-workspace,
+.memo-workspace .memo-role,
+.memo-workspace .memo-nav-count { background: var(--lavender); color: var(--purple); }
+.memo-workspace .sp-sidebar small { color: var(--muted); }
+.memo-workspace .memo-nav-count { margin-inline-start: auto; }
+.memo-workspace .sp-card { box-shadow: 0 5px 18px #50007109; }
+.memo-workspace .sp-good { background: #e9faf3; color: #056647; border: 1px solid #10b98155; }
+.memo-star { color: var(--gold); }
+.memo-search { margin-inline-start: auto; }
+.memo-workspace .memo-search .sp-menu-panel { width: min(18rem, 80vw); }
+.memo-page-title { min-width: 0; overflow-wrap: anywhere; }
+.memo-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.memo-stack { display: grid; gap: 1rem; }
+.memo-workspace .memo-select { display: block; width: min(24rem, 100%); margin-block: 1rem; }
+.memo-workspace .memo-select label { margin-block-end: .45rem; }
+@media (max-width: 36rem) {
+    .memo-workspace .sp-topbar { flex-wrap: wrap; gap: .5rem; }
+    .memo-workspace .memo-search .sp-menu-panel { right: 0; }
+}

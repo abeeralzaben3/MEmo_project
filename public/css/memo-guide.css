@@ -1,0 +1,18 @@
+.child-learning .learning-workspace,.session-page .session-pair { grid-template-columns:minmax(0,1fr) }
+#memo-guide {
+    position:fixed; z-index:45; bottom:max(14px,env(safe-area-inset-bottom)); right:12px;
+    width:clamp(100px,11vw,162px); aspect-ratio:1; padding:0; border:0; border-radius:50%;
+    background:radial-gradient(ellipse 36% 6% at 50% 93%,#43339a38,transparent);
+    touch-action:none; cursor:grab; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+#memo-guide canvas { display:block; width:100%; height:100%; background:url(../images/memo-guide.png) center/contain no-repeat; filter:drop-shadow(0 4px 5px #34288426) }
+#memo-guide canvas.live { background:none }
+#memo-guide span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#memo-guide:not([data-state=idle])::before { content:""; position:absolute; inset:6%; border-radius:50%; border:3px solid #8171ff; box-shadow:0 0 18px #7360ed70; animation:memo-pulse 1s ease-in-out infinite alternate }
+#memo-guide[data-state=listening]::before { border-color:#00c89b; box-shadow:0 0 20px #00cfac88 }
+#memo-guide[data-state=error]::before { border-color:#e24252; animation:none }
+#memo-guide[data-state=error]::after { content:"!"; position:absolute; right:6%; top:4%; background:#be2341; color:white; border-radius:50%; width:24px; font:bold 18px/24px sans-serif }
+@keyframes memo-pulse { to { transform:scale(1.1); opacity:.55 } }
+.memo-direction { outline:4px solid #fcab21!important; outline-offset:4px; box-shadow:0 0 0 10px #ffc43952!important }
+@media(max-width:600px) { #memo-guide { width:88px; right:4px } }
+@media(prefers-reduced-motion:reduce) { #memo-guide::before { animation:none!important } }

@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap');
+
+.learning-heading { display:flex; align-items:center; gap:16px; color:#58039d; }
+.child-learning .learning-heading h1 { margin:0; font:800 clamp(32px,3.5vw,44px)/1 "Baloo 2",sans-serif; }
+.learning-heading p { margin:4px 0; color:#8442bd; font-weight:800; }
+.learning-calendar { margin:12px 0 22px; color:#643298; }
+.learning-calendar summary { width:fit-content; margin-inline-start:auto; cursor:pointer; font-weight:800; }
+.learning-panel, [data-learning-grid] { container-type:inline-size; min-width:0; }
+[data-learning-grid] { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,max(265px,30%)),1fr)); gap:24px 19px; margin-block:16px 30px; }
+.learning-slot { min-width:0; container-type:inline-size; }
+.learning-tile { --base:#cce1ff; --light:#e5efff; height:100%; }
+.learning-peach { --base:#ffe4c6; --light:#fff0e6; }
+.learning-lavender { --base:#e6cbff; --light:#f6e8ff; }
+.learning-mint { --base:#c9f5df; --light:#e6fbef; }
+.learning-tile .learning-header {
+    box-sizing:border-box; width:100%; height:100%; min-height:53cqi; display:grid; grid-template-columns:47% 1fr;
+    gap:2%; align-items:center; padding:5% 4%; cursor:pointer; text-align:center;
+    border:2px solid #ffffffca; border-radius:10cqi; color:#5504a0;
+    background:radial-gradient(ellipse at 40% 40%,#ffffff94,transparent 64%),linear-gradient(145deg,var(--light),var(--base));
+    box-shadow:inset 0 2px 7px white,0 9px 18px #8329d73b;
+    transition:transform .2s;
+}
+.learning-header strong { font:800 clamp(18px,9.3cqi,36px)/1.04 "Baloo 2",Nunito,sans-serif; letter-spacing:-.035em; overflow-wrap:anywhere; }
+.learning-cover img { display:block; width:100%; height:42cqi; object-fit:contain; filter:drop-shadow(0 6px 4px #7630ae30); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .learning-header:hover { transform:translateY(-4px); } }
+.learning-details { box-sizing:border-box; width:min(510px,92vw); max-height:86dvh; margin:auto; padding:28px; border:2px solid white; border-radius:28px; background:linear-gradient(160deg,var(--light),white 60%); color:#431574; box-shadow:0 24px 80px #2c075f55; overflow-wrap:anywhere; }
+.learning-details::backdrop { background:#28074866; backdrop-filter:blur(5px); }
+.learning-details h2 { margin:0 40px 18px 0; font:800 28px/1.15 "Baloo 2",sans-serif; }
+.learning-close { position:absolute; right:15px; top:15px; border:0; border-radius:50%; background:white; color:#601797; width:38px; height:38px; font-size:25px; cursor:pointer; }
+.learning-details dt { font-weight:800; color:#7428aa; }
+.learning-details dd { margin:3px 0 14px; white-space:pre-line; }
+.learning-action { padding:12px 24px; display:inline-block; border:0; border-radius:99px; background:#6b19ae; color:white; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
+.learning-empty { padding:24px; }
+
+.score-reader { background:#f6f1ff; color:#401958; border:1px solid #e8d9fa; border-radius:18px; padding:14px 16px; margin:14px 0; font:600 15px/1.45 Nunito,sans-serif; }
+.score-reader strong { font-size:17px; }
+.score-reader p { margin:5px 0 12px; }
+.score-reader button { border:0; border-radius:24px; background:#5d219b; color:white; padding:10px 16px; font:inherit; cursor:pointer; }
+.score-reader button:disabled { opacity:.55; cursor:default; }
+.score-reader [data-stop-reader] { background:#a92146; }
+.learning-details [hidden] { display:none!important; }
+
+body.learning-page {
+    font-family:Nunito,sans-serif;
+}
+.learning-page .child-learning { max-width:1430px; padding:clamp(16px,2vw,30px) 4vw 42px; }
+.child-learning .learning-heading { gap:12px; }
+.child-learning .learning-heading p { font-size:clamp(15px,1.45vw,20px); }
+.child-learning .learning-calendar { margin:4px 0 14px; }
+.child-learning .learning-calendar summary { background:#ffffffa6; padding:7px 15px; border-radius:22px; }
+.child-learning [data-learning-grid] { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.3vw,32px) clamp(16px,1.7vw,26px); }
+.child-learning .learning-header { grid-template-columns:47% minmax(0,1fr); padding:4%; box-shadow:inset 0 3px 8px white,0 9px 17px #853ce449; }
+.child-learning .learning-header strong { font-size:clamp(19px,9cqi,37px); text-wrap:balance; }
+.child-learning .learning-cover-photo img { border-radius:7cqi; height:36cqi; }
+.child-learning .learning-details { padding:clamp(18px,4vw,30px); overflow-y:auto; font-size:16px; }
+.learning-dialog-heading { display:flex; gap:14px; align-items:center; margin:0 32px 16px 0; }
+.learning-dialog-heading img { object-fit:contain; border-radius:16px; }
+.learning-dialog-heading h2 { margin:0; min-width:0; }
+.child-learning .learning-close { font-size:26px; line-height:1; }
+.child-learning .learning-details dl { padding:16px 20px; background:#ffffffc9; border-radius:20px; }
+.child-learning .learning-details dd:last-child { margin-bottom:0; }
+.child-learning .learning-details dl > div + div { margin-top:12px; }
+.child-learning .learning-action { display:flex; justify-content:center; align-items:center; gap:10px; color:white; width:100%; font:800 18px/1.4 Nunito,sans-serif; box-shadow:0 4px 0 #450782; margin:12px 0 6px; }
+.child-learning .learning-action:hover { background:#581393; }
+.child-learning [data-finish-task] button, .learning-done { background:#e4faf1; color:#14654b; box-shadow:none; }
+.child-learning .learning-empty { border-radius:24px; background:#ffffffbd; color:#57278a; text-align:center; font-weight:800; }
+@container (max-width:840px) { .child-learning [data-learning-grid] { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container (max-width:540px) { .child-learning [data-learning-grid] { grid-template-columns:1fr; } }

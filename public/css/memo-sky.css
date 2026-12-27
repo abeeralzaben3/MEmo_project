@@ -1,0 +1,31 @@
+.sky { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1 }
+.sky::before,.sky::after {
+    content:""; position:absolute; width:clamp(300px,38vw,690px); aspect-ratio:1;
+    border-radius:50%; border:1px solid #e6dcf7;
+    background:#eee7f8; background-clip:content-box; padding:clamp(24px,4vw,68px);
+}
+.sky::before { top:0; right:0; transform:translate(45%,-56%) }
+.sky::after { bottom:0; left:0; transform:translate(-46%,55%) }
+.sky i {
+    position:absolute; z-index:1; width:clamp(19px,2.5vw,44px); aspect-ratio:1;
+    background:#cdb5ed; clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);
+}
+.sky i:nth-child(even) { background:#f8cf69; width:clamp(13px,1.7vw,29px) }
+.sky i:nth-child(1) { left:8%; top:22% }
+.sky i:nth-child(2) { left:12%; top:16% }
+.sky i:nth-child(3) { right:13%; top:32% }
+.sky i:nth-child(4) { right:8%; top:40% }
+.sky i:nth-child(5) { left:11%; bottom:16% }
+.sky i:nth-child(6) { left:6%; bottom:29% }
+.sky i:nth-child(7) { right:9%; bottom:10% }
+.sky i:nth-child(8) { right:15%; bottom:20% }
+@media(max-width:680px) { .sky { opacity:.55 } }
+@media(prefers-reduced-motion:no-preference) {
+    .sky i { animation:twinkle 5s ease-in-out infinite alternate }
+    .sky i:nth-child(even) { animation-duration:3.2s; animation-delay:-2s }
+    .sky i:nth-child(3n) { animation-delay:-4s }
+    @keyframes twinkle {
+        from { opacity:.5; transform:translateY(6px) scale(.8) rotate(-8deg) }
+        to { opacity:.95; transform:translateY(-8px) scale(1.08) rotate(12deg) }
+    }
+}
