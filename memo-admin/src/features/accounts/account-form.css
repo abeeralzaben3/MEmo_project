@@ -1,0 +1,86 @@
+.account-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 760px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.account-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.account-optional {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.account-form :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.account-form-note,
+.account-form-actions {
+  grid-column: 1 / -1;
+}
+
+.account-form-note {
+  margin: 0;
+  color: #64748b;
+}
+
+.account-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-form-actions button,
+.account-add-link {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+}
+
+.account-form-actions button:disabled {
+  background: var(--hover);
+  color: #64748b;
+}
+
+.account-add-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+  text-decoration: none;
+}
+
+.account-form :focus-visible,
+.account-add-link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .account-form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}

@@ -1,0 +1,104 @@
+.ac-directory {
+  --ink:#381454;
+  --muted:#705f7e;
+  --line:#e9e6ee;
+  --tint:#f7f5fa;
+  font:13px/1.5 "Inter Variable",system-ui,sans-serif;
+  color:var(--ink);
+  min-width:0;
+}
+.ac-directory * {box-sizing:border-box}
+.ac-directory :is(h1,h2,p,dl,dd) {margin:0}
+.ac-directory h1 {font-size:26px;letter-spacing:-.045em;line-height:1.25}
+.ac-directory h2 {font-size:19px;letter-spacing:-.035em}
+.ac-directory p,.ac-directory small,.ac-directory dt {color:var(--muted);font-size:12px}
+.ac-directory p {margin-top:6px}
+.ac-directory .ac-line,.ac-directory footer {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ac-directory :is(button,input,select) {border:1px solid #ded9e6;color:var(--ink);background:white;border-radius:8px;min-height:37px;font:inherit;padding:8px 13px;min-width:0}
+.ac-directory button {display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:550}
+.ac-directory button:disabled {opacity:.5;cursor:default}
+.ac-directory button:not(:disabled):hover {background:var(--tint)}
+.ac-directory :focus-visible {outline:3px solid #a67fcc52;outline-offset:1px}
+.ac-directory .ac-primary {background:var(--ink);border-color:var(--ink);color:#fff}
+.ac-directory .ac-primary:not(:disabled):hover {background:#56247a}
+.ac-directory .ac-danger {background:#ac253f;border-color:#ac253f;color:white}
+.ac-directory .ac-danger:not(:disabled):hover {background:#8d1830}
+.ac-card,.ac-directory dialog,.ac-menu {background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 9px 30px #29133708}
+.ac-card {margin-top:24px;overflow:hidden}
+.ac-card nav {display:flex;background:#fcfbfe;gap:18px;padding:0 20px;border-bottom:1px solid var(--line);overflow:auto}
+.ac-card nav button {padding:15px 0 12px;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted)}
+.ac-card nav button[aria-pressed=true] {color:var(--ink);border-color:var(--ink)}
+.ac-card nav span {padding:2px 6px;background:#f4f2f6;border-radius:5px;font-size:11px}
+.ac-card nav [aria-pressed=true] span {background:#eee6f8}
+.ac-filters {display:grid;grid-template-columns:minmax(125px,17%) minmax(0,1fr) auto auto;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ac-filters label {position:relative;display:flex;align-items:center;min-width:0}
+.ac-filters svg {position:absolute;left:12px;color:#89779e}
+.ac-filters input {width:100%;padding-left:38px}
+.ac-scroll {overflow-x:auto}
+.ac-directory table {width:100%;min-width:720px;border-collapse:collapse;text-align:left;font-size:12px}
+.ac-directory :is(td,th) {padding:14px 12px;border:0;border-block:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.ac-directory th {padding-block:8px;background:#f5f2f8;font-size:12px;font-weight:600;color:var(--ink)}
+.ac-directory :is(td,th):first-child {padding-left:20px;width:32%}
+.ac-directory :is(td,th):last-child {text-align:right;padding-right:18px}
+.ac-directory tbody tr:hover {background:#fcfaff}
+.ac-directory :is(th button,.ac-icon,.ac-person-button,.ac-menu button) {border:none;background:transparent;padding:0;min-height:30px;border-radius:6px;margin:0}
+.ac-directory th button {font-size:inherit;font-weight:inherit;color:inherit}
+.ac-directory th button span {color:#9e90ad}
+.ac-directory .ac-icon {width:32px;color:#6e587f;vertical-align:middle}
+.ac-directory .ac-more {font-size:20px}
+.ac-person {display:flex;align-items:center;gap:12px;text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.ac-person i {display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#f1edf6;font-style:normal;font-weight:600;color:var(--ink)}
+.ac-person small {display:block;font-size:11px;font-weight:400;margin-top:2px}
+.ac-person b {font-weight:600}
+.ac-directory .ac-person-button {max-width:315px}
+.ac-badge {display:inline-block;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:550;background:#f2f0f5;color:#594c68}
+.ac-badge.active,.ac-directory .ac-success {background:#eafaf1;color:#146937}
+.ac-badge.suspended {background:#fff0f1;color:#aa2039}
+.ac-badge.inactive {background:#f0f2f5;color:#515d6e}
+.ac-directory .ac-success,.ac-directory .ac-error {padding:9px 12px;border-radius:7px}
+.ac-directory .ac-error {color:#a11e3e}
+.ac-directory footer {padding:14px 20px;color:var(--muted);font-size:12px}
+.ac-directory footer button+button {margin-left:6px}
+.ac-menu {position:fixed;z-index:50;min-width:175px;padding:6px;border-radius:11px;box-shadow:0 12px 38px #2c184326;max-height:90dvh;overflow:auto}
+.ac-menu button {display:flex;width:100%;justify-content:flex-start;padding:9px 12px}
+.ac-empty {padding:42px 16px;text-align:center;color:var(--muted)}
+.ac-directory dialog {width:min(650px,94vw);padding:24px;max-height:90dvh;overflow:auto;color:var(--ink);box-shadow:0 28px 90px #1f122c38;margin:auto}
+.ac-directory dialog::backdrop {background:#19182c66}
+body:has(.ac-directory dialog[open]) {overflow:hidden}
+.ac-grid,.ac-parent {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.ac-directory .ac-grid {margin:22px 0;overflow-wrap:anywhere}
+.ac-grid label {display:grid;gap:6px;min-width:0;font-weight:550;font-size:12px}
+.ac-grid :is(input,select) {width:100%;font-weight:400;min-height:40px;padding:8px 10px}
+.ac-grid [aria-invalid=true] {border-color:#ad2642}
+.ac-grid :is(input,select):disabled {background:var(--tint)}
+.ac-grid dd {font-weight:550;margin-top:5px}
+.ac-wide {grid-column:1/-1}
+.ac-directory dialog footer {border-top:1px solid var(--line);padding:16px 0 0;margin-top:22px}
+.ac-directory dialog footer .ac-primary {margin-left:auto}
+.ac-summary {padding:22px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.ac-summary .ac-person {font-size:16px}
+.ac-summary i {width:56px;height:56px;border-radius:12px}
+.ac-summary > div {margin:5px 0 0 68px}
+.ac-sort {display:none}
+@media(max-width:720px){
+  .ac-sort {display:flex;gap:8px;align-items:end;justify-content:space-between;padding:12px;border-bottom:1px solid var(--line)}
+  .ac-sort label {display:flex;align-items:center;gap:8px}
+  .ac-directory .ac-sort :is(select,button) {padding:6px;font-size:11px}
+  .ac-directory tr td {min-width:0}
+  .ac-directory .ac-filters {grid-template-columns:1fr 1fr;padding:12px}
+  .ac-filters :is(label,select) {grid-column:1/-1}
+  .ac-card nav {padding:0 12px;gap:14px}
+  .ac-directory .ac-grid,.ac-parent {grid-template-columns:1fr}
+  .ac-directory dialog {padding:18px}
+  .ac-directory table {min-width:0}
+  .ac-directory thead {display:none}
+  .ac-directory tbody,.ac-directory tr {display:grid}
+  .ac-directory tr {grid-template-columns:auto 1fr auto;align-items:center;border-top:1px solid var(--line);padding:14px;gap:8px}
+  .ac-directory tr td:nth-child(n) {display:block;padding:0;border:0}
+  .ac-directory tr td:first-child {width:auto;grid-column:1/3;grid-row:1;min-width:0}
+  .ac-directory tr td:last-child {grid-column:3;grid-row:1}
+  .ac-directory tr td:nth-child(2) {grid-row:3;grid-column:1/4}
+  .ac-directory tr td:nth-child(5) {font-size:10px;text-align:right}
+  .ac-directory .ac-person-button {max-width:100%}
+  .ac-directory .ac-person {gap:7px}
+}

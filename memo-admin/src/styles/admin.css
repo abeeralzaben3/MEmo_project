@@ -1,0 +1,72 @@
+:root {
+  --admin-ink:#381454;
+  --admin-muted:#685278;
+  font-family: system-ui, sans-serif;
+  color: var(--admin-ink);
+  background: #f6f7f9;
+  --brand: var(--admin-ink);
+  --surface: #fff;
+  --border: #e5e7eb;
+  --hover: #f4eaf8;
+}
+
+body {
+  margin: 0;
+}
+
+:root { font-size:13px; line-height:1.5; background:#f8fafc; }
+.admin-layout {
+  --admin-unit:13px;
+  --admin-inset:28px;
+  font-family:"Inter Variable","Segoe UI Variable Text","Segoe UI",Arial,sans-serif;
+  font-size:var(--admin-unit);
+  -webkit-font-smoothing:antialiased;
+  display:grid; grid-template-columns:236px minmax(0,1fr); min-height:100dvh; }
+.admin-sidebar,.admin-drawer,.admin-header {
+  box-sizing:border-box; background:white; color:var(--admin-ink);
+  font:inherit; line-height:1.45;
+}
+.admin-sidebar,.admin-drawer { padding:0 13px 13px; border:0; border-right:1px solid #e2e7ef; overflow:auto; }
+.admin-sidebar { position:sticky; top:0; height:100dvh; }
+.admin-brand,.admin-nav-link { display:flex; align-items:center; color:inherit; text-decoration:none; }
+.admin-brand { height:80px; gap:9px; padding-left:9px; font-size:15px; font-weight:750; letter-spacing:2px; }
+.memo-mark { display:flex; align-items:center; justify-content:center; background:var(--admin-ink); color:white; width:1.45em; height:1.24em; border-radius:10px; font:bold 1.33em/1 Arial; letter-spacing:-1px; }
+.memo-mark span { color:#ff6b3c; }
+.admin-brand small { font-size:.64em; color:white; background:var(--admin-ink); border-radius:20px; padding:2px 11px; letter-spacing:.6px; }
+.admin-identity { display:flex; align-items:center; gap:10px; padding:10px; margin:0 2px 30px; border:1px solid #e2e7ef; border-radius:11px; background:#f9fafc; overflow-wrap:anywhere; }
+.admin-initial { flex:none; display:grid; place-items:center; width:32px; height:32px; background:#f0f2f5; border-radius:7px; font-size:13px; font-weight:600; color:var(--admin-ink); }
+.admin-identity small { display:block; margin-top:2px; color:var(--admin-muted); font-size:11px; }
+:is(.admin-sidebar,.admin-drawer) h2 { margin:0 1em .8em; text-transform:uppercase; font-size:10px; font-weight:600; letter-spacing:1.25px; color:var(--admin-muted); }
+:is(.admin-sidebar,.admin-drawer) section + section { margin-top:1.75em; }
+.admin-nav-link { box-sizing:border-box; min-height:37px; padding:8px 10px; gap:10px; border-radius:9px; position:relative; font-size:13px; font-weight:500; margin-block:2px; }
+.admin-nav-link svg { width:1.2em; height:1.2em; color:var(--admin-muted); }
+.admin-nav-link:hover { background:#f7f8fb; }
+.admin-nav-link[aria-current] { background:#f2f3f5; font-weight:600; }
+.admin-nav-link[aria-current]::before { content:""; position:absolute; left:-13px; width:2px; top:18%; bottom:18%; background:#f05a28; }
+.admin-identity strong { font-weight:600; font-size:13px; }
+.admin-nav-link[aria-current] svg { color:inherit; }
+.is-compact .admin-nav-link { padding-block:5px; min-height:30px; }
+.is-compact nav section + section { margin-top:17px; }
+.admin-drawer { margin:0; width:min(310px,92vw); height:100dvh; max-height:none; }
+.admin-drawer::backdrop { background:#10182866; }
+.admin-drawer > button { position:absolute; top:8px; right:5px; background:none; border:none; cursor:pointer; }
+.admin-content { box-sizing:border-box; max-width:1510px; margin:auto; padding:26px var(--admin-inset) 42px; }
+.admin-content h1 { margin:0; color:var(--admin-ink); letter-spacing:-.038em; font-size:26px; line-height:1.22; }
+@media(max-width:860px) {
+  .admin-layout { grid-template-columns:minmax(0,1fr); }
+  .admin-sidebar { display:none; }
+  .admin-content { padding:22px 18px 36px; }
+}
+
+.admin-sidebar-body { display:flex; flex-direction:column; height:100%; }
+.admin-sidebar-body > nav { flex:1; min-height:0; overflow:auto; margin-inline:-13px; padding-inline:13px; }
+.admin-sidebar-body > .admin-brand, .admin-sidebar-body > .admin-identity { flex-shrink:0; }
+.admin-sidebar-footer { flex:none; border-top:1px solid #e2e7ef; padding-top:10px; }
+.admin-sidebar-footer .admin-logout { width:100%; border:0; background:transparent; color:#ab2944; cursor:pointer; font-family:inherit; font-weight:600; }
+.admin-logout svg { color:inherit; }
+.admin-sidebar-footer .admin-logout:hover { background:#fff1f3; }
+.admin-logout:disabled { opacity:.6; cursor:wait; }
+@media (max-height:480px) {
+  .admin-sidebar-body > .admin-identity { display:none; }
+  .admin-sidebar-body > .admin-brand { height:48px; }
+}

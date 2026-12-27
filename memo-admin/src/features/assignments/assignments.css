@@ -1,0 +1,9 @@
+.assignment-action {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.assignment-add,.assignment-added {display:inline-flex;align-items:center;justify-content:center;min-width:78px;box-sizing:border-box;border:0;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.4;font-family:inherit;font-weight:600;white-space:nowrap}
+.assignment-add {color:white;background:var(--admin-ink);cursor:pointer}
+.assignment-add:hover {background:#57287a}
+.assignment-add:disabled {opacity:.6;cursor:wait}
+.assignment-added {background:#e5f8ee;color:#12683f}
+.assignment-remove {background:#ffedef;color:#a32038}
+.assignment-remove:hover {background:#ffdce2}
+.assignment-message {margin:12px 16px}

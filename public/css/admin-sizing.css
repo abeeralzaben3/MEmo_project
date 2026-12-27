@@ -1,0 +1,23 @@
+@font-face {
+  font-family: "Inter Variable";
+  src: url("../fonts/admin/inter-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root { --brand:#381454; --admin-muted:#685278; font-size:13px; }
+.admin-layout { font:13px/1.5 "Inter Variable",system-ui,sans-serif; color:var(--brand); }
+.admin-layout .admin-content { box-sizing:border-box; width:100%; max-width:1510px; margin:auto; padding:26px 28px 42px; }
+.admin-layout .admin-content h1 { color:var(--brand); font-size:26px; line-height:1.2; font-weight:650; letter-spacing:-.045em; }
+.admin-layout .admin-header { min-height:66px; padding-inline:26px; font-size:12px; }
+.admin-layout .admin-breadcrumb { color:var(--admin-muted); }
+.admin-layout .admin-nav-link { min-height:37px; padding:8px 10px; font-size:13px; font-weight:500; }
+.admin-layout .admin-nav-link[aria-current] { font-weight:600; }
+@media(min-width:701px) {
+  .admin-layout { grid-template-columns:236px minmax(0,1fr); }
+  .admin-layout .admin-sidebar { padding:22px 13px 13px; }
+}
+@media(max-width:780px) {
+  .admin-layout .admin-content { padding:22px 18px 36px; }
+  .admin-layout .admin-header { padding-inline:14px; }
+}
+@media(max-width:650px) { .admin-layout .admin-content h1 { font-size:23px; } }

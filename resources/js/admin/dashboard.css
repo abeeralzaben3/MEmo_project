@@ -1,0 +1,48 @@
+.dashboard.memo-overview { display:grid; gap:16px; min-width:0; color:var(--brand) }
+.memo-overview h1 { margin:0; letter-spacing:-.04em; font-size:clamp(1.6rem,2.3vw,2.1rem) }
+.memo-overview .review-queues,.memo-overview .dashboard-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start }
+.memo-overview .review-queue,.memo-overview .dashboard-panel,.memo-overview .dashboard-metrics > div { min-width:0; padding:20px; background:white; border:1px solid #eae4f2; border-radius:15px; box-shadow:0 5px 18px #38154e06; overflow-wrap:anywhere }
+.memo-overview .review-queue { background:#efe6ff; border-color:transparent }
+.memo-overview .review-queue + .review-queue { background:#fff0d6 }
+.memo-overview .review-queue a { display:flex; align-items:center; gap:14px; font-weight:700; text-decoration:none; color:inherit }
+.memo-overview .review-queue strong { font-size:2rem }
+.memo-overview .review-queue small { display:block; margin-top:4px; font-weight:500; color:#594e68 }
+.memo-overview .review-queue b,.memo-overview select { margin-left:auto; border-radius:22px; background:white; color:var(--brand); padding:10px 16px; font-size:.875rem }
+.memo-overview .review-queue a:hover b { background:var(--brand); color:white }
+.memo-overview .review-queue details { margin-top:12px; font-size:.875rem }
+.memo-overview summary { cursor:pointer; font-weight:650; color:var(--brand) }
+.memo-overview ul { margin:10px 0 0; padding:0; list-style:none }
+.memo-overview li { padding:8px 0; border-top:1px solid #38154e18 }
+.memo-overview .dashboard-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; gap:14px }
+.memo-overview .dashboard-metrics > div { box-sizing:border-box; min-height:156px; padding:19px 18px 17px }
+.memo-overview .dashboard-metrics dt { font-size:11px; font-weight:550; color:var(--admin-muted) }
+.memo-overview dt,.memo-overview p { color:#62576e; font-size:.92rem; line-height:1.55 }
+.memo-overview dd { margin:0; font-weight:750 }
+.memo-overview .dashboard-metrics dd { font-size:clamp(21px,2vw,28px); margin:13px 0 8px; letter-spacing:-.06em; font-weight:650; color:var(--brand) }
+.memo-overview .dashboard-panels { grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr); align-items:stretch }
+.memo-overview .dashboard-panel-header,.memo-overview .dashboard-breakdown div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+.memo-overview .dashboard-breakdown div { padding:10px 0; border-bottom:1px solid #eee7f4 }
+.memo-overview select { border:1px solid #e2d5f2; cursor:pointer }
+.memo-overview h2 { font-size:1.1rem; margin:0 }
+.memo-overview .recharts-wrapper { font-size:.8rem }
+@media(max-width:1000px) {
+    .memo-overview .review-queues,.memo-overview .dashboard-panels { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:1320px) {
+  .memo-overview .dashboard-metrics > div { padding:16px 13px }
+  .memo-overview .dashboard-metrics dd { font-size:23px }
+}
+@media(max-width:1140px) {
+  .memo-overview .dashboard-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:650px) {
+  .memo-overview .review-queue,.memo-overview .dashboard-panel { padding:14px }
+  .memo-overview .dashboard-metrics { gap:9px }
+  .memo-overview .dashboard-metrics > div { min-height:143px }
+  .memo-overview .dashboard-metrics dd { font-size:21px }
+  .memo-overview .review-queue a { gap:9px; font-size:.9rem }
+}
+@media(max-width:420px) {
+  .memo-overview .dashboard-metrics > div { min-height:140px; padding:13px 11px }
+  .memo-overview .dashboard-metrics dd { font-size:18px }
+}

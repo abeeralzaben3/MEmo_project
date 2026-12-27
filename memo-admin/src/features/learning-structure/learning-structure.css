@@ -1,0 +1,122 @@
+.domain-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.domain-page-heading h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.domain-page-heading p,
+.domain-form-note {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.domain-primary,
+.domain-edit,
+.domain-form-actions button {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.domain-primary {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+}
+
+button.domain-primary:disabled {
+  border-color: var(--border);
+  background: var(--hover);
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.domain-edit:hover,
+.domain-form-actions button:not(.domain-primary):hover {
+  background: var(--hover);
+}
+
+.domain-dialog {
+  box-sizing: border-box;
+  width: min(600px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+}
+
+.domain-dialog::backdrop {
+  background: rgb(24 34 54 / 40%);
+}
+
+.domain-dialog h2 {
+  margin: 0 0 20px;
+  color: var(--brand);
+}
+
+.domain-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.domain-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.domain-form :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.domain-form textarea {
+  resize: vertical;
+}
+
+.domain-form-wide {
+  grid-column: 1 / -1;
+}
+
+.domain-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 8px;
+}
+
+.domain-dialog :focus-visible,
+.domain-page-heading button:focus-visible,
+.domain-edit:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 540px) {
+  .domain-form {
+    grid-template-columns: 1fr;
+  }
+}

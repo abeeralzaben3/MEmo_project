@@ -1,0 +1,58 @@
+.sd .sd-kicker {font:10px/1.5 "JetBrains Mono Variable",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sd.ac-directory h1 {margin:9px 0 7px;font-size:29px;letter-spacing:-.045em}
+.sd.ac-directory > p {font-size:13px}
+.sd .ac-card nav {background:white;gap:28px}
+.sd .ac-card nav button {font-size:12px;color:var(--ink);padding:15px 0 13px}
+.sd .ac-card nav span {padding:3px 6px;border-radius:5px;font-weight:650}
+.sd .ac-card nav [aria-pressed=true] span {color:white;background:var(--ink)}
+.sd .ac-filters {grid-template-columns:minmax(160px,2fr) repeat(2,minmax(140px,1fr)) auto auto}
+.sd .ac-filters select {text-overflow:ellipsis}
+.sd.ac-directory th {padding-block:14px;font-size:11px;background:#f8f9fb;color:var(--muted)}
+.sd.ac-directory :is(td,th):first-child {width:26%}
+.sd.ac-directory td {padding-block:15px;font-size:12px}
+.sd.ac-directory td[data-name] {white-space:normal;overflow-wrap:anywhere}
+.sd.ac-directory .ac-person-button {max-width:240px}
+.sd .ac-person i {border-radius:9px}
+.sd button.sd-review {background:#f4eff9;border-color:#e5d8f1}
+.sd button.sd-view {border-color:transparent}
+.sd .ac-badge {white-space:nowrap}
+.sd :is(.linked,.approved) {background:#edfcf3;color:#18613b;border:1px solid #c5f1d8}
+.sd :is(.pending,.awaiting_admin) {background:#fff5e6;color:#854300}
+.sd :is(.declined,.rejected) {background:#ffeff1;color:#9a203b}
+.sd dialog :is(h2,dd) {overflow-wrap:anywhere}
+.sd dialog .ac-icon {font-size:20px}
+.sd dialog form {margin-top:18px}
+.sd dialog label {display:grid;gap:6px}
+.sd dialog textarea {width:100%;resize:vertical;border-radius:8px;border:1px solid var(--line);font:inherit;padding:10px;color:inherit}
+.sd .sd-file {color:var(--ink);font-weight:600}
+@media(max-width:1020px) {
+  .sd .ac-filters {grid-template-columns:1fr 1fr auto auto}
+  .sd .ac-filters label {grid-column:1/-1}
+}
+@media(max-width:720px) {
+  .sd .ac-filters {grid-template-columns:1fr 1fr}
+  .sd .ac-card nav {gap:15px}
+  .sd.ac-directory tr {grid-template-columns:minmax(0,1fr) auto}
+  .sd.ac-directory tr td:nth-child(n) {grid-column:1/-1;grid-row:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;font-size:12px;min-width:0}
+  .sd.ac-directory tr td:first-child {grid-column:1;grid-row:1;width:auto}
+  .sd.ac-directory tr td:last-child {grid-column:2;grid-row:1}
+  .sd.ac-directory tr td[data-name]::before {content:attr(data-name);color:var(--muted);font-size:11px}
+  .sd.ac-directory .ac-person-button {max-width:100%}
+}
+
+.sd-decisions {display:flex;justify-content:flex-end;gap:6px}
+.sd .sd-decisions button {padding:7px 10px;min-height:34px}
+@media(max-width:720px) {
+  .sd.ac-directory tr:has(.sd-decisions) td:first-child {grid-column:1/-1}
+  .sd.ac-directory tr:has(.sd-decisions) td:last-child {grid-column:1/-1;grid-row:auto}
+  .sd-decisions,.sd-decisions button {flex:1}
+}
+
+.sd .sd-diff h3 {font-size:13px;margin:18px 0 7px}
+.sd .sd-diff dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sd .sd-diff dl div,.sd .sd-note {border-radius:10px;padding:13px;background:#f7f6f9}
+.sd .sd-diff dl div:last-child {background:#f3ecfa;border:1px solid #e6d7f4}
+.sd .sd-diff dd,.sd .sd-note p {white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+.sd .sd-note {margin-top:16px}
+@media(min-width:721px){.sd .sd-update-filters {grid-template-columns:minmax(120px,2fr) minmax(120px,1fr) auto auto}}
+@media(max-width:570px){.sd .sd-diff dl {grid-template-columns:1fr}}

@@ -1,0 +1,101 @@
+.admin-header-content {
+  position:sticky; top:0; z-index:20; height:66px; padding:0 26px; font-size:12px;
+  display:flex; align-items:center; gap:14px; border-bottom:1px solid #e2e7ef;
+}
+.admin-breadcrumb,.admin-tools,.admin-tools button,.admin-search label,.tool-panel a,.tool-panel label {
+  display:flex; align-items:center; gap:10px;
+}
+.admin-header a { color:inherit; text-decoration:none; }
+.admin-breadcrumb { color:var(--admin-muted); gap:14px; }
+.admin-breadcrumb [aria-hidden] { color:#cfd9e7; }
+.admin-breadcrumb [aria-current] { color:var(--admin-ink); font-weight:600; }
+.admin-tools { margin-left:auto; gap:12px; }
+.admin-tools > * { position:relative; }
+.admin-header button { border:0; background:none; padding:0; color:var(--admin-muted); font:inherit; cursor:pointer; }
+.admin-header button:hover,.admin-header button[aria-expanded=true] { color:var(--admin-ink); }
+.admin-header .mobile-menu { display:none; }
+.admin-tools svg:not(.admin-profile svg) { width:1.22em; height:1.22em; }
+.admin-search label svg { flex:none; }
+.admin-tools > div > button { justify-content:center; min-width:40px; min-height:40px; }
+.admin-search label { padding:0 12px; box-sizing:border-box; height:38px; width:164px; background:#f7f8fa; color:var(--admin-muted); border:1px solid #e5eaf2; border-radius:12px; }
+.admin-search label:focus-within { border-color:#8599ba; }
+.admin-search input { min-width:0; flex:1; background:none; border:none; outline:none; font:inherit; color:var(--admin-ink); }
+.admin-search input::placeholder { color:var(--admin-muted); }
+.admin-search kbd { font:600 .8em/1.6 monospace; white-space:nowrap; padding:2px 7px; background:white; border:1px solid #e1e6ef; border-radius:6px; }
+.admin-profile { padding-left:20px; }
+.admin-profile::before { content:''; position:absolute; left:0; top:15%; height:70%; border-left:1px solid #dce4ef; }
+.admin-profile .admin-initial { background:#ecf1f7; border-radius:50%; border:1px solid #d7e1ef; }
+.notification-count { position:absolute; top:-4px; right:-3px; font-size:11px; font-weight:700; line-height:16px; min-width:16px; padding-inline:1px; background:#f46036; color:white; border-radius:14px; border:2px solid white; }
+.tool-panel { display:grid; gap:4px; overflow-wrap:anywhere; font-size:14px; }
+.tool-panel :is(a,button,label,strong,small) { padding:7px; border-radius:6px; }
+.tool-panel a:hover,.tool-panel button:hover { background:#f1f4f8; }
+.admin-tools .tool-panel { width:245px; padding:10px; }
+.tool-panel,
+.notification-panel {
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
+  max-height: 360px;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(24 34 54 / 12%);
+}
+
+.notification-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.notification-panel ul {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.notification-panel li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.notification-panel p {
+  margin: 6px 0 0;
+  color: var(--admin-muted);
+  overflow-wrap: anywhere;
+}
+
+.notification-unread {
+  margin-inline-start: 8px;
+  color: var(--brand);
+  font-size: 0.75rem;
+}
+@media(max-width:1000px) {
+  .admin-tools { gap:6px; }
+  .admin-search label { width:140px; }
+  .admin-profile { padding-left:10px; }
+}
+@media(max-width:860px) {
+  .admin-header-content { height:66px; padding:0 14px; }
+  .admin-header .mobile-menu { display:grid; place-items:center; width:32px; height:40px; }
+}
+@media(max-width:710px) {
+  .admin-breadcrumb > :not([aria-current]), .admin-search kbd { display:none; }
+  .admin-search label { width:100px; height:38px; }
+  .admin-tools :is(.notification-panel,.tool-panel) { position:fixed; inset:62px 12px auto auto; max-width:calc(100vw - 24px); }
+}
+@media(max-width:540px) {
+  .admin-header-content { gap:6px; padding:0 8px; }
+  .admin-breadcrumb { font-size:13px; line-height:1.15; min-width:0; overflow-wrap:anywhere; }
+  .admin-tools { gap:1px; }
+  .admin-search label { width:34px; gap:0; padding:0; justify-content:center; border:0; background:none; }
+  .admin-search input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+  .admin-search.searching label { position:fixed; inset:8px 8px auto; width:auto; z-index:6; height:48px; gap:10px; padding:0 12px; background:#f7f8fa; }
+  .admin-search.searching input { position:static; opacity:1; cursor:text; }
+  .admin-profile button svg { display:none; }
+  .admin-profile .admin-initial { width:33px; height:33px; }
+}

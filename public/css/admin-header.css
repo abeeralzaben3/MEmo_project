@@ -1,0 +1,135 @@
+.admin-header.admin-header-content {
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 10px clamp(16px, 2vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #64748b;
+}
+
+.admin-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-breadcrumb [aria-current="page"] {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.admin-notifications {
+  position: relative;
+}
+
+.notification-trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+}
+
+.notification-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.notification-trigger:hover,
+.admin-notifications[open] .notification-trigger {
+  background: var(--hover);
+}
+
+.notification-trigger:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.notification-bell {
+  position: relative;
+  width: 12px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-radius: 9px 9px 3px 3px;
+}
+
+.notification-bell::after {
+  position: absolute;
+  inset: auto 3px -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.notification-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: white;
+  font-size: 0.7rem;
+}
+
+.notification-panel {
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
+  max-height: 360px;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(24 34 54 / 12%);
+}
+
+.notification-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.notification-panel ul {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.notification-panel li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.notification-panel p {
+  margin: 6px 0 0;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.notification-unread {
+  margin-inline-start: 8px;
+  color: var(--brand);
+  font-size: 0.75rem;
+}
+.admin-header-actions { display: flex; align-items: center; gap: 12px; }
+#user-menu > summary { min-height: 40px; padding-inline: 6px; border-radius: 8px; color: var(--brand); font-weight: 600; }
+#user-menu > summary:hover { background: var(--hover); }
+#user-menu > summary:focus-visible, #user-menu .menu :is(a, button):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#user-menu .menu button { font-weight: inherit; }
+[data-admin-dashboard] .dashboard-panel p { border: 0; padding-bottom: 0; }
+[data-admin-dashboard] .dashboard-panel { min-width: 0; }

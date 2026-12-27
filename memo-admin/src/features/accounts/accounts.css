@@ -1,0 +1,160 @@
+.accounts-page > p {
+  margin: 8px 0 24px;
+  color: #64748b;
+}
+
+.accounts-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.accounts-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.accounts-statuses a {
+  padding: 14px 8px;
+  border-bottom: 3px solid transparent;
+  color: #475569;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.accounts-statuses a[aria-current="true"] {
+  border-bottom-color: var(--brand);
+  color: var(--brand);
+}
+
+.accounts-filters {
+  display: grid;
+  grid-template-columns: minmax(130px, 180px) minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+}
+
+.accounts-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.accounts-filters :is(select, input, button, .accounts-reset) {
+  box-sizing: border-box;
+  min-height: 42px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.accounts-filters button[type="submit"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+.accounts-reset {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.accounts-card :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.accounts-card .data-table-scroll {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+@media (max-width: 850px) {
+  .accounts-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .accounts-filters label {
+    grid-column: 1 / -1;
+  }
+}
+.accounts-page > h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.accounts-page > p {
+  margin: 10px 0 24px;
+  font-size: 1rem;
+}
+
+.accounts-statuses {
+  gap: 8px 18px;
+  padding-inline: 20px;
+}
+
+.accounts-statuses a {
+  padding: 14px 0 12px;
+  font-size: 0.9375rem;
+}
+
+.accounts-filters {
+  grid-template-columns: minmax(130px, 150px) minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.accounts-filters :is(select, input, button, .accounts-reset) {
+  min-height: 38px;
+}
+
+.accounts-card .data-table caption {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.accounts-card .data-table th {
+  padding: 12px 16px;
+  color: #475569;
+}
+
+.accounts-card .data-table td {
+  padding: 16px;
+}
+
+.accounts-card .data-table td.data-table-empty {
+  padding: 30px 16px;
+}
+
+@media (max-width: 850px) {
+  .accounts-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .accounts-filters label {
+    grid-column: 1 / -1;
+  }
+}
+.accounts-statuses a[aria-current="page"] {
+  border-bottom-color: var(--brand);
+  color: var(--brand);
+}
