@@ -17,8 +17,17 @@ class EnsureActiveAdmin
     {
         $user = $request->user();
 
-    abort_unless($user?->role === 'admin' && $user->status === 'active', 403);
+        if (!$user && $request->routeIs('admin.*')) {
+            return redirect()->route('admin.login');
+        }
 
-    return $next($request);
+        abort_unless($user?->role === 'admin' && $user->status === 'active', 403);
+
+        $response = $next($request);
+        if ($request->routeIs('admin.*')) {
+            $response->headers->set('Cache-Control', 'private, no-store');
+        }
+
+        return $response;
     }
 }

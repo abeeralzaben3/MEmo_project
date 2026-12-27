@@ -22,3 +22,13 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+/public/score-reader/
+
+__pycache__/
+*.pyc
+/public/images/activities/
+/memo-admin/node_modules/
+/memo-admin/dist/
+.env.local
+.env.*.local

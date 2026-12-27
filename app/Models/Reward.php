@@ -10,6 +10,7 @@ class Reward extends Model
     protected $fillable = [
         'child_id',
         'assessment_id',
+        'session_id',
         'activity_result_id',
         'type',
         'title',

@@ -30,4 +30,8 @@ class Subscription extends Model
     {
         return $this->belongsTo(User::class, 'paid_by');
     }
+    public function child(): BelongsTo
+{
+    return $this->belongsTo(Child::class);
+}
 }

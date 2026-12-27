@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ActivityResult extends Model
 {
+    protected $hidden = ['notes'];
+
      protected $fillable = [
         'child_id',
         'activity_id',
@@ -16,6 +18,7 @@ class ActivityResult extends Model
         'max_score',
         'duration_seconds',
         'attempts',
+        'assistance',
         'notes',
         'completed_at',
     ];

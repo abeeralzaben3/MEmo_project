@@ -31,6 +31,17 @@ class Child extends Model
         return $this->belongsToMany(User::class, 'parent_child', 'child_id', 'parent_id')
             ->withTimestamps();
     }
+
+    public function allowsScoreReader(): bool
+    {
+        return $this->score_reader_parent_id && $this->score_reader_allowed_at
+            && $this->activeParents()->whereKey($this->score_reader_parent_id)->exists();
+    }
+
+    public function activeParents(): BelongsToMany
+    {
+        return $this->parents()->where('users.role', 'parent')->where('users.status', 'active');
+    }
     public function aiProfile(): HasOne
 {
     return $this->hasOne(AiProfile::class);

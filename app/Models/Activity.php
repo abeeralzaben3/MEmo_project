@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 class Activity extends Model
 {
     public function learningDomain(): BelongsTo
@@ -27,4 +28,14 @@ protected function casts(): array
         'content_json' => 'array',
     ];
 }
+public function levels(): HasMany
+{
+    return $this->hasMany(ActivityLevel::class);
+}
+
+public function learningObjective(): BelongsTo
+{
+    return $this->belongsTo(LearningObjective::class);
+}
+
 }
