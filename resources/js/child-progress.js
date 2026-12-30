@@ -49,6 +49,10 @@ if (progress) {
     }
 
     content.addEventListener('click', (event) => {
+        if (event.target.closest('[data-evaluation-open]')) {
+            content.querySelector('#session-evaluations').showModal();
+            return;
+        }
         const link = event.target.closest('[data-progress-navigation] a');
         if (!link || event.defaultPrevented || event.button !== 0
             || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;

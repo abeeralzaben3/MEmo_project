@@ -45,3 +45,40 @@
     .memo-journal-calendar .memo-child-action { min-width:35px; }
     .memo-journal-calendar .memo-week a { font-size:.75rem; }
 }
+
+.memo-child-portal .memo-dashboard.memo-task-journal {
+    color:#401361; font:700 16px/1.45 Nunito,sans-serif;
+    [hidden] { display:none; }
+    h1,h2,p { margin:0; }
+    .memo-journal-heading { margin-bottom:18px; }
+    h1 { font-size:clamp(30px,3.3vw,42px); }
+    .memo-journal-heading > div p { color:#6a537e; }
+    .memo-journal-stars { background:#fff0c8; color:#774606; margin-left:auto; }
+    .task-plan { padding:16px 20px; border-radius:24px; --surface:#efe5ff; }
+    .task-toolbar,.task-meter {
+        display:flex; align-items:center; gap:12px;
+    }
+    .task-toolbar { flex-wrap:wrap; justify-content:space-between; margin-bottom:12px; }
+    .task-toolbar h2 { font:800 24px/1.15 "Baloo 2",Nunito,sans-serif; }
+    .task-meter { margin-left:auto; font-size:15px; }
+    progress { accent-color:#782ec4; width:clamp(90px,15vw,210px); height:12px; border:0; border-radius:12px; overflow:hidden; background:white; }
+    progress::-webkit-progress-bar { background:white; }
+    progress::-webkit-progress-value { background:linear-gradient(90deg,#9d56eb,#7225be); border-radius:10px; }
+    .memo-journal-calendar { background:#ffffffab; border-radius:18px; box-shadow:none; padding:7px; }
+    .memo-week a { min-height:56px; font:700 14px Nunito,sans-serif; }
+    .memo-week strong { font-size:18px; }
+    .memo-week a[aria-current] { background:#6b24b0; color:white; box-shadow:0 3px 7px #62149830; }
+    .memo-week a[aria-current] strong { text-decoration:none; }
+
+    .memo-journal-heading {flex-wrap:wrap}
+    .memo-journal-grid {margin-top:18px}
+    [hidden] { display:none; }
+    @media(max-width:640px) {
+        .task-plan { padding:12px; }
+        .task-meter,.memo-journal-stars {margin-left:0}
+        .memo-week { gap:1px; grid-column:1/-1; grid-row:1; }
+        .memo-week a {font-size:12px}
+        .memo-journal-calendar {grid-template-columns:1fr 1fr}
+        .memo-journal-heading {gap:8px}
+    }
+}

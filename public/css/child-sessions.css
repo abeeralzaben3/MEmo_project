@@ -1,31 +1,61 @@
-.session-page,.session-pair,.session-next { display:grid; gap:22px; min-width:0 }
-.session-page { grid-template-columns:minmax(0,1fr) }
-.session-page h1 { font:800 clamp(32px,4vw,50px)/1.1 "Baloo 2",Nunito,sans-serif }
-.session-pair { grid-template-columns:minmax(0,1fr) }
-.session-page .session-next { gap:14px; grid-template-rows:auto 1fr auto }
-.session-art { display:block; width:100%; height:clamp(194px,22vw,320px); border-radius:20px; object-fit:contain; align-self:center }
-.session-art { object-fit:cover; object-position:center 43% }
-.memo-child-portal .memo-dashboard.session-page .session-next { --surface:#cfe3ff }
-.memo-child-portal .memo-dashboard.session-page .session-schedule { --surface:#ffe7c5 }
-.memo-child-portal .memo-dashboard.session-page .session-history { --surface:#c5f2df }
-.session-line { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between }
-.session-entry { border-radius:18px; padding:12px; background:#ffffffbc; margin-block:12px; overflow-wrap:anywhere }
-.session-entry div { flex:1; min-width:120px }
-.session-feature .memo-child-action { width:100%; margin-top:14px }
-.session-star { display:grid; justify-items:center; font-weight:800; font-size:.84rem }
-.session-star svg { width:34px; height:34px; stroke:#ab6600; stroke-width:1.5; stroke-linejoin:round }
-.session-schedule .memo-week a[aria-current] .progress-dot { background:white }
-.session-schedule .memo-journal-calendar { margin-block:16px }
-.session-schedule .progress-dot { display:block; width:7px; height:7px; border-radius:50%; background:#7209bc }
-.session-schedule .memo-week a[aria-current] { background:#7738b6; color:white }
-@media (max-width:700px) {
-    .session-pair { grid-template-columns:minmax(0,1fr) }
-    .session-page .session-schedule .memo-journal-calendar { grid-template-columns:1fr 1fr; gap:6px; padding:6px }
-    .session-schedule .memo-week { grid-column:1/-1; grid-row:1; gap:2px }
-    .session-schedule .memo-week a { font-size:.75rem }
+.memo-child-portal .memo-dashboard.session-page {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:18px;
+    font:600 16px/1.45 Nunito,sans-serif; color:#401361;
+    .memo-journal-heading,.session-line,.history-shortcut,h2 {display:flex;align-items:center;gap:10px}
+    .memo-journal-heading,.session-line {flex-wrap:wrap;margin:0}
+    .memo-journal-heading img,h2 img {flex:none;object-fit:contain}
+    h1,h2,h3,p {margin:0}
+    h1,.session-copy h3,.session-feature strong,h2 {font:800 24px/1.15 "Baloo 2",Nunito,sans-serif;letter-spacing:-.02em}
+    h1 {font-size:clamp(32px,3.2vw,42px)}
+    p {color:#654f7b}
+    .history-shortcut,.session-star,.meeting-state {display:inline-flex;align-items:center;gap:6px;border-radius:24px;font-weight:800}
+    .history-shortcut {margin-left:auto;background:#fff0c8;padding:8px 16px;color:#794609}
+    .session-schedule,.session-history {min-width:0;border:2px solid white;border-radius:26px;padding:20px;box-shadow:0 6px 18px #56259110;scroll-margin-top:20px}
+    .session-pair {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+    .session-schedule {--surface:#f1e7ff}
+    .session-history {--surface:#dff7ef}
+    h2 img {width:34px;height:34px}
+    .session-line {justify-content:space-between}
+    .memo-journal-calendar {margin:16px 0;gap:6px;background:#ffffffb5;padding:8px;border-radius:20px}
+    .memo-week a {min-height:62px;font-size:14px}
+    .memo-week strong {font-size:17px}
+    .memo-week a[aria-current] {background:#6b24b0;color:white}
+    .memo-week a {grid-template-rows:auto auto 22px; gap:1px}
+    .memo-week .progress-day-markers {display:grid;place-items:center;height:22px}
+    .memo-week .progress-dot-sessions {
+        display:block;width:25px;height:22px;
+        background:url("../images/child-fluent/video.png") center/contain no-repeat;
+        filter:drop-shadow(0 2px 2px #42176c30);
+    }
+    .memo-week a[aria-current] .progress-dot-sessions {background-color:white;border-radius:7px}
+    .session-entry .memo-child-primary {background:#6922ae;color:white;border-radius:24px;padding:10px 18px}
+    .session-entry,.session-empty {border-radius:17px;padding:14px;background:#ffffffbf;margin-top:12px;overflow-wrap:anywhere}
+    .session-entry > div {flex:1;min-width:125px}
+    .session-entry strong {font-weight:800}
+    .meeting-time,.session-empty {font-size:14px}
+    .meeting-state {margin-top:5px;padding:3px 9px;font-size:12px;background:#eae1fa;color:#642497}
+    .state-completed {background:#d3f6e9;color:#105942}
+    .state-cancelled {background:#f6e9ee;color:#823552}
+    .session-star {padding:9px 12px;min-height:44px;font-size:14px;background:#fff0c8;color:#75440c}
+    .session-star svg {width:22px;height:22px;stroke:#ad6400;stroke-width:1.6;stroke-linejoin:round}
+    .session-history > .session-line:last-child:not(:empty) {margin-top:12px}
+    .session-history a:hover,.history-shortcut:hover {text-decoration:underline}
+    @media(max-width:960px) { .session-pair {grid-template-columns:minmax(0,1fr)} }
+    @media(max-width:680px) {
+        .session-schedule,.session-history {padding:14px}
+        .history-shortcut {margin-left:0;font-size:14px}
+        .memo-journal-calendar {grid-template-columns:1fr 1fr;gap:6px}
+        .memo-week {grid-column:1/-1;grid-row:1;gap:2px}
+        .memo-week a {font-size:12px}
+        h2 {font-size:20px}
+    }
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-    .memo-child-portal .session-page .memo-glass-card:not(.memo-journal-calendar):hover { transform:translateY(-2px) scale(1.003) }
+
+.session-page {
+    .session-call-toggle { display:flex; align-items:center; gap:10px; }
+    .session-call-toggle { padding:9px 15px; min-height:44px; font-weight:800; border:1px solid #dfd3f6; border-radius:24px; background:white; color:#582283; cursor:pointer; }
+    .session-call-toggle svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; }
+    .session-call-toggle[aria-pressed=true] { color:#125b45; background:#dff9ed; border-color:#a4e8ce; }
+    .session-call-toggle:hover { box-shadow:0 3px 10px #59229722; }
+    .session-call-toggle[hidden] { display:none; }
 }
-.session-page .memo-journal-heading {margin:0}
-.session-page .memo-journal-heading img {flex:none}

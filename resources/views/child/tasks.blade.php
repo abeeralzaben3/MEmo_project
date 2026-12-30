@@ -1,6 +1,6 @@
 @extends('child.layout')
 
-@section('title', 'My Task Journal')
+@section('title', 'My Tasks')
 @section('body-class', 'child-home memo-child-dashboard')
 
 @section('head')
@@ -8,10 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/child-home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/child-dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/child-tasks.css') }}?v={{ filemtime(public_path('css/child-tasks.css')) }}">
-    <script src="{{ asset('js/child-task-journal.js') }}" defer></script>
-    @unless ($familyMode)
-        <script src="{{ asset('js/child-incoming-call.js') }}" defer></script>
-    @endunless
+    <script src="{{ asset('js/child-task-journal.js') }}?v={{ filemtime(public_path('js/child-task-journal.js')) }}" defer></script>
 @endsection
 
 @section('content')
@@ -26,30 +23,32 @@
 @endphp
 <main class="memo-dashboard memo-task-journal">
     <header class="memo-journal-heading">
+        <img width="50" height="50" src="{{ asset('images/child-fluent/clipboard.png') }}" alt="">
         <div>
-            <h1>{{ $completedToday ? 'Completed Activities' : 'My Task Journal' }}</h1>
-            <p>Small steps, big achievements!</p>
+            <h1>{{ $completedToday ? 'Completed Activities' : 'My Tasks' }}</h1>
+            <p>{{ $completedToday ? 'See what you finished on this day.' : 'Pick a day and choose an activity.' }}</p>
         </div>
         <p class="memo-journal-stars"><img src="{{ asset('images/child-fluent/star.png') }}" alt="" width="27" height="27"> {{ $stars }} {{ Str::plural('star', $stars) }}</p>
     </header>
 
-    @unless ($familyMode)
-        <button class="memo-child-action" type="button" data-enable-call-sound hidden>Enable Call Sound</button>
-        @if (session('sessionInviteExpired')) <p role="status">This call is no longer available.</p> @endif
-        <section class="memo-glass-card" hidden data-incoming-call="{{ route('child.sessions.incoming') }}" aria-labelledby="incoming-call-title">
-            <h2 id="incoming-call-title">Incoming Video Call</h2>
-            <p role="status" data-call-caller></p>
-            <form method="post">
-                @csrf
-                <button type="submit" class="memo-child-action memo-child-primary" disabled>Accept Call</button>
-            </form>
-        </section>
-    @endunless
 
-    @include('child.week-calendar', ['calendarRoute' => 'child.tasks', 'calendarLabel' => 'Task calendar'])
-    <p class="memo-journal-date"><strong>{{ $date->format('l, M j') }}</strong> · {{ $count }} {{ Str::plural('activity', $count) }}
-        @if ($completedToday)<a href="{{ route('child.tasks', $context + ['date' => $date->toDateString()]) }}">Show all tasks</a>@endif
-    </p>
+    <section class="task-plan memo-glass-card" aria-labelledby="task-date">
+        <div class="task-toolbar">
+            <h2 id="task-date">{{ $date->format('l, F j') }}</h2>
+            @if (!$completedToday && $count)
+                <div class="task-meter">
+                    <progress value="{{ $done }}" max="{{ $count }}" aria-label="Tasks completed"></progress>
+                    <strong>{{ $done }} of {{ $count }} done</strong>
+                </div>
+            @endif
+            @if ($completedToday)
+                <a class="memo-child-action" href="{{ route('child.tasks', $context + ['date' => $date->toDateString()]) }}">Show all tasks</a>
+            @elseif (!$date->isSameDay(now(App\Models\Session::DISPLAY_TIMEZONE)))
+                <a class="memo-child-action" href="{{ route('child.tasks', $context) }}">Today</a>
+            @endif
+        </div>
+        @include('child.week-calendar', ['calendarRoute' => 'child.tasks', 'calendarLabel' => 'Task calendar'])
+    </section>
 
     <div class="memo-journal-grid">
         @foreach ($columns as $state => $label)

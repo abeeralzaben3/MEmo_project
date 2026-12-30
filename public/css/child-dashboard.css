@@ -183,3 +183,69 @@
     .memo-child-dashboard :is(.memo-glass-card, .memo-child-action):is(:hover, :active) { transform: none; }
 }
 
+
+/* Child home only */
+.child-overview #child-main {
+    max-width:1260px;
+    padding-top:clamp(18px,2vw,30px);
+    font-family:Nunito,Cairo,sans-serif;
+    color:#401361;
+    .memo-welcome { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 18px; }
+    .memo-welcome h1 { font:800 clamp(28px,3vw,40px)/1.14 "Baloo 2",Cairo,sans-serif; letter-spacing:-.02em; }
+    .memo-welcome p { margin:3px 0 0; font-size:16px; color:#705987; }
+    .overview-totals { display:flex; flex-wrap:wrap; gap:10px; }
+    .overview-totals a { display:flex; align-items:center; gap:7px; background:#e3f8ef; color:#175947; padding:7px 14px 7px 9px; border-radius:24px; font-weight:800; font-size:16px; }
+    .overview-totals a:last-child { background:#fff0c9; color:#774606; }
+    .overview-totals a:hover { text-decoration:underline; }
+    .memo-adventure-card { min-height:0; margin:0 0 22px; padding:16px 4%; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); border:2px solid white; border-radius:32px; background:linear-gradient(115deg,#efe1ff,#f6efff 54%,#dce8ff); box-shadow:0 8px 24px #6830a412; }
+    .memo-adventure-content { padding:8px 0; width:min(100%,430px); }
+    .overview-kicker { display:inline-block; padding:4px 14px; border-radius:20px; background:#ffffffbf; margin:0; font-weight:800; color:#7035ad; font-size:17px; }
+    .memo-adventure-content h2 { font:800 clamp(28px,3vw,42px)/1.12 "Baloo 2",Cairo,sans-serif; overflow-wrap:anywhere; letter-spacing:-.02em; color:#44136d; }
+    .memo-adventure-character {
+        --size:clamp(160px,17vw,208px);
+        position:relative;
+        isolation:isolate;
+        background:radial-gradient(circle,#fff9 0 35%,transparent 36%),
+            url('../images/child-fluent/star.png') 12% 24% / 9% auto no-repeat,
+            url('../images/child-fluent/star.png') 89% 74% / 7% auto no-repeat;
+    }
+    .memo-adventure-character::before, .memo-adventure-character::after {
+        content:""; position:absolute; z-index:-1; width:calc(var(--size)*.78); aspect-ratio:1;
+        border:2px solid #fff; border-radius:25%; background:linear-gradient(145deg,#fff,#eae0ff);
+        box-shadow:0 10px 22px #5024981a; transform:translateX(-16%) rotate(-13deg);
+    }
+    .memo-adventure-character::after {
+        transform:translateX(16%) rotate(12deg); background:linear-gradient(145deg,#fff,#c8eaff);
+    }
+    .memo-adventure-character img { width:var(--size); filter:drop-shadow(0 8px 7px #46139324); }
+    @media (prefers-reduced-motion:no-preference) {
+        .memo-adventure-character img { transition:transform .3s ease; }
+        .memo-adventure-card:focus-within img, .memo-adventure-card:hover .memo-adventure-character img { transform:translateY(-5px) rotate(4deg); }
+    }
+    .day-summary { margin-top:12px; font-size:15px; }
+    .memo-adventure-content progress { height:9px; margin:6px 0 0; }
+    .memo-adventure-content .memo-child-primary { display:inline-flex; justify-content:center; align-items:center; margin-top:15px; min-height:48px; padding:10px 26px; font:800 17px Nunito,sans-serif; color:white; background:#6821b2; box-shadow:0 4px 0 #471478; }
+    .memo-adventure-content .memo-child-primary:hover { background:#551891; }
+    .memo-dashboard-grid { gap:20px; }
+    .memo-dashboard-column > section { border-radius:24px; padding:clamp(16px,2vw,24px); overflow-wrap:anywhere; }
+    .memo-dashboard-column h2 { display:flex; align-items:center; gap:10px; margin:0; font:800 23px/1.2 "Baloo 2",Nunito,sans-serif; }
+    .memo-week button { background:#f6f3fc; border-radius:15px; min-height:62px; }
+    .memo-week button strong { font-size:18px; }
+    .memo-week button[aria-pressed=true] { background:#6923b1; color:white; box-shadow:0 4px 8px #6025bc26; }
+    .memo-week button[aria-pressed=true] strong { text-decoration:none; }
+    .memo-session-card { background:#eaf3ff; }
+    .memo-achievement-card { background:#fff4db; }
+    .memo-child-profile { background:#f3ebff; }
+    .memo-dashboard-column p:empty { display:none; }
+    .memo-checklist-row .memo-child-action { min-height:42px; display:inline-flex; align-items:center; }
+    @media (max-width:760px) {
+        .memo-dashboard-grid { grid-template-columns:minmax(0,1fr); }
+        .memo-adventure-card { grid-template-columns:1fr; text-align:center; gap:0; padding:14px 18px 20px; }
+        .memo-adventure-character { grid-row:1; }
+        .memo-adventure-character { --size:116px; width:min(100%,280px); margin:auto; }
+        .memo-adventure-content { margin:auto; }
+        .overview-totals a { font-size:14px; padding:6px 10px; }
+        .memo-week button { min-height:50px; padding:4px 0; }
+        .memo-week button span { font-size:11px; }
+    }
+}

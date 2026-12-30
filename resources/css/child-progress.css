@@ -79,10 +79,63 @@
 .progress-chart-bar strong { position:absolute; inset:auto 0 100%; padding-bottom:2px; }
 @keyframes progress-bar-in { from { height:2px; } }
 .progress-empty { margin:10px 0 0; color:#62496e; }
-@media(max-width:920px) { .progress-main-grid { grid-template-columns:1fr; } .progress-side { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } }
+@media(max-width:920px) { .progress-main-grid { grid-template-columns:1fr; } .progress-side { grid-template-columns:1fr; } }
 @media(max-width:680px) { .progress-summary,.progress-side { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) {
     .child-progress .progress-card,.progress-row,.progress-row::details-content,.progress-chart-bar { transition:none; }
     .progress-value,.progress-chart-bar { animation:none; }
     .child-progress .progress-card:hover { transform:none; }
 }
+
+/* Compact progress badges */
+.memo-child-portal .child-progress {
+    .progress-heading { margin-bottom:15px; }
+    .progress-heading h1 { font-size:clamp(30px,3.2vw,42px); }
+    .progress-summary { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+    .progress-summary .progress-card {
+        display:flex; flex-direction:row; text-align:left; justify-content:flex-start;
+        align-items:center; padding:14px 16px; gap:12px; min-width:0;
+        border-radius:26px 26px 26px 10px; position:relative; isolation:isolate;
+        box-shadow:0 5px 10px #5122790c,inset 0 2px 4px #ffffffad;
+    }
+    .progress-summary .progress-card:nth-child(even) { border-radius:26px 26px 10px 26px; }
+    .progress-summary :is(img,svg.progress-ring,.progress-trophy) {
+        width:clamp(44px,4.6vw,62px); height:auto; aspect-ratio:1;
+        object-fit:contain; font-size:clamp(34px,3.7vw,48px); line-height:1;
+    }
+    .progress-summary img { transform:rotate(-9deg); filter:drop-shadow(0 4px 4px #47106e20); }
+    .progress-summary .progress-trophy { transform:rotate(8deg); }
+    .progress-summary .progress-number { font-size:clamp(27px,2.5vw,34px); }
+    .progress-summary h2, .evaluation-label { display:block; font:800 clamp(15px,1.3vw,18px)/1.2 Nunito,sans-serif; margin:0; overflow-wrap:anywhere; }
+    .progress-summary p, .evaluation-date { display:block; margin:3px 0 0; font:700 13px/1.35 Nunito,sans-serif; color:#5e506c; }
+    .progress-summary .progress-visit { --surface:#eadbff; color:inherit; text-decoration:none; }
+    .progress-visit { cursor:pointer; font:inherit; }
+    .progress-visit:hover .evaluation-label { text-decoration:underline; }
+    .progress-main-grid .progress-card { padding:clamp(14px,1.5vw,20px); border-radius:22px; }
+    .progress-main-grid h2 { font-size:19px; }
+    .progress-bar-slot { height:84px; }
+    @media(max-width:1000px) {
+        .progress-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    }
+    @media(max-width:540px) {
+        .progress-summary .progress-card { padding:12px; gap:6px; }
+        .progress-summary :is(img,svg.progress-ring,.progress-trophy) { width:36px; font-size:28px; }
+        .progress-summary h2 { font-size:14px; }
+        .progress-summary p { font-size:12px; }
+    }
+    @media(max-width:410px) {
+        .progress-summary .progress-card { flex-direction:column; text-align:center; justify-content:center; }
+    }
+}
+
+.child-progress .evaluation-popup {
+    width:min(530px,92vw); max-height:85dvh; padding:24px; margin:auto; overflow:auto;
+    border:2px solid white; border-radius:26px; background:linear-gradient(150deg,#f1e6ff,#fff9ed);
+    color:#38154e; box-shadow:0 24px 65px #38154e44; --memo-card-glow:#74379a26;
+}
+.evaluation-popup::backdrop { background:#29103d66; backdrop-filter:blur(4px); }
+.evaluation-popup h2 { display:flex; align-items:center; gap:10px; font-size:20px; margin:0; }
+.evaluation-popup h2 img { width:36px; height:36px; }
+.evaluation-popup > form { float:right; }
+.evaluation-popup > form button { border:none; background:white; color:#581393; font-size:24px; border-radius:50%; width:38px; height:38px; cursor:pointer; }
+.evaluation-popup > p { margin:12px 0; }

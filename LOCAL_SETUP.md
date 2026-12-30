@@ -10,4 +10,6 @@ The Laravel app lives at the repository root. The React admin app in `memo-admin
 
 Local AI drafts use Ollama with the model configured in MEMO_OLLAMA_MODEL. Voice setup is in scripts/memo-voice.md. Live sessions require LiveKit credentials. Configure Reverb for realtime broadcasting. Keep credentials in the local environment.
 
+On Windows, starting the local Laravel server with `php artisan serve --port=8010` also starts a media watcher when the local LiveKit URL is configured. It checks the local video service every ten seconds and restarts it if needed. The watcher exits when its Laravel server stops. Startup messages are written to `storage/logs/media-watch.log`.
+
 Run `php artisan test`, `node --test tests/*.test.mjs` and `npm run build --prefix memo-admin` to check the application.

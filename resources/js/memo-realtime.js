@@ -234,8 +234,12 @@ function sharedRoom(element) {
         if (mutedJoin) mutedJoin.disabled = join.disabled;
         leave.disabled = closed || ending || (observeOnly && !connected && !connecting);
         mic.disabled = camera.disabled = observeOnly || !connected || closed;
+        mic.hidden = observeOnly || !connected;
+        camera.hidden = observeOnly || !connected;
         mic.setAttribute('aria-pressed', String(connected && room.localParticipant.isMicrophoneEnabled));
         camera.setAttribute('aria-pressed', String(connected && room.localParticipant.isCameraEnabled));
+        mic.textContent = room.localParticipant.isMicrophoneEnabled ? 'Mute microphone' : 'Turn microphone on';
+        camera.textContent = room.localParticipant.isCameraEnabled ? 'Turn camera off' : 'Turn camera on';
     }
 
     async function leaveRoom() {

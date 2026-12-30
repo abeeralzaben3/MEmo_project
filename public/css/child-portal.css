@@ -273,3 +273,16 @@ body.memo-child-portal {
     .child-home:has(.day-complete) #child-rewards img, #child-rewards:hover img { animation:star-shine .55s ease-out }
     @keyframes star-shine { 50% { transform:rotate(12deg) scale(1.16); filter:drop-shadow(0 0 5px #ffc442) } }
 }
+
+.memo-child-portal dialog.child-call {
+    width:min(390px,92vw); margin:auto; padding:24px; text-align:center;
+    color:#401361; background:linear-gradient(150deg,#f2e7ff,white);
+    border:2px solid white; border-radius:28px; box-shadow:0 18px 60px #2b104756;
+    font:700 17px/1.4 Nunito,sans-serif; overflow-wrap:anywhere;
+}
+.child-call::backdrop { background:#29103d70; backdrop-filter:blur(4px); }
+.child-call h2 { margin:6px 0; font-size:24px; }
+.child-call p { margin:6px 0 20px; }
+.child-call form { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+.child-call button { padding:12px 18px; border:0; border-radius:28px; cursor:pointer; background:#eee7f6; color:#482264; font-weight:800; }
+.child-call button[type=submit] { background:#126b50; color:white; }

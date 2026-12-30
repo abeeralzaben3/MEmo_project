@@ -256,7 +256,8 @@ class RoomController
             ->whereHas('activityResult', fn ($query) => $query->where('session_id', $session->id))->count();
 
         return [
-            'attended' => (bool) $session->attended_at, 'status' => $session->status, 'revision' => $state?->revision ?? 0,
+            'attended' => (bool) $session->attended_at, 'started_at' => $session->attended_at?->timestamp,
+            'status' => $session->status, 'revision' => $state?->revision ?? 0,
             'board' => $state?->board ?? [], 'activity' => $this->activity($session, $state),
             'interaction' => (object) \Illuminate\Support\Arr::except($state?->interaction ?? [], ['practice']), 'stars' => $stars,
         ];

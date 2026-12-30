@@ -17,14 +17,22 @@ class EnsureApprovedSpecialist
     {
         $user = $request->user();
 
-        if (!$user && $request->routeIs('specialist.dashboard')) {
+        if (!$user && !$request->expectsJson()) {
             return redirect()->route('landing');
         }
 
-        abort_unless(
-            $user?->role === 'specialist' && $user->status === 'active',
-            403
-        );
+        if ($user?->role !== 'specialist' || $user->status !== 'active') {
+            if ($request->expectsJson()) {
+                abort(403);
+            }
+
+            return match ($user?->role) {
+                'admin' => redirect()->route('admin.dashboard'),
+                'parent' => redirect()->route('family.space'),
+                'child' => redirect()->route('child.home'),
+                default => redirect()->route('landing'),
+            };
+        }
 
         abort_unless(
             $user->specialistProfile?->verification_status === 'approved',

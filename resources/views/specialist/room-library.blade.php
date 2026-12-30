@@ -10,7 +10,7 @@
                 $url = $task->externalActivity()['url'] ?? $task->activity?->content_json['launch_url'] ?? null;
             @endphp
             <article data-library-entry="{{ $task->id }}">
-                <img width="52" height="52" src="{{ asset('images/child-fluent/'.$card['icon'].'.png') }}" alt="">
+                <img width="52" height="52" src="{{ asset(\App\Support\LearningCard::iconPath($card['icon'])) }}" alt="">
                 <div>
                     <strong>{{ $task->activity?->title ?? $task->external_title }}</strong>
                     <p>{{ $task->activity?->type ?? $task->external_type }} · {{ $task->activityLevel?->difficulty ?? $task->activity?->difficulty }} · Assigned {{ $task->published_at->format('M j') }}</p>

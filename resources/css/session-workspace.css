@@ -1,19 +1,23 @@
 [data-live-room] [hidden] {display:none!important}
-[data-live-room] { min-width:0; color:#391462; background:#f7f3ff; border-radius:24px }
+[data-live-room] { min-width:0; color:#391462; background:#f7f3ff; border-radius:24px; padding:clamp(16px,3vw,28px) }
 .call-title,.room-library article { display:flex; align-items:center; gap:12px; justify-content:space-between; flex-wrap:wrap }
 .call-title time { font-variant-numeric:tabular-nums; font-weight:800 }
 .call-layout { display:grid; gap:16px; margin-block:14px; grid-template-columns:minmax(0,1fr) }
 .call-feeds { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; text-align:center }
 .call-feeds figure { margin:0; min-width:0 }
-.call-layout .call-feeds .sp-video { aspect-ratio:4/3; padding:0; margin:0; overflow:hidden; border-radius:20px; background:#ede4fa }
+.call-layout .call-feeds .sp-video { aspect-ratio:16/10; padding:0; margin:0; overflow:hidden; border-radius:20px; background:#ede4fa }
 .call-feeds video,[data-screen] video { display:block; width:100%; height:100%; max-height:65vh; object-fit:contain }
 .call-feeds video {object-fit:cover}
-.call-feeds figcaption {padding:6px}
+.call-feeds figcaption {padding:6px;font-weight:700}
 .call-layout:has(.call-stage:not([hidden])) { grid-template-columns:minmax(150px,1fr) minmax(0,2.4fr) }
 .call-layout:has(.call-stage:not([hidden])) .call-feeds { grid-template-columns:1fr; align-content:start }
 .call-stage { position:relative; overflow:hidden; background:white; border-radius:22px; padding:16px; min-width:0 }
 .call-stage [data-room-board] { width:100%; max-width:none; height:auto; touch-action:none }
 .call-tools,.room-library { padding-block:12px }
+.call-options { margin-block:14px; border-top:1px solid #e4d9ef; padding-top:10px }
+.call-options summary { width:max-content; cursor:pointer; color:#67427e; font-weight:700 }
+[data-live-room] [data-media-join] { min-height:52px; padding-inline:24px; font-weight:800 }
+[data-media-status] { margin:10px 0 0; color:#5b4569 }
 .call-tools button:nth-of-type(4n+1) {background:#e6d8fa}
 .call-tools button:nth-of-type(4n+2) {background:#dbeaff}
 .call-tools button:nth-of-type(4n+3) {background:#ffe8ce}

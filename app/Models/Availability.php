@@ -13,6 +13,7 @@ class Availability extends Model
     protected $fillable = [
         'specialist_id',
         'day_of_week',
+        'available_date',
         'start_time',
         'end_time',
         'is_available',

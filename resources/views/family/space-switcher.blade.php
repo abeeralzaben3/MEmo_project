@@ -44,7 +44,7 @@
                 @if ($children->count() > 1)
                     <button type="button" aria-haspopup="dialog" aria-controls="profiles" id="choose-child">Choose a child</button>
                 @elseif ($children->isNotEmpty())
-                    <form method="post" action="{{ route('family.child-access', $children->first()) }}">
+                    <form data-session-handoff method="post" action="{{ route('family.child-access', $children->first()) }}">
                         @csrf
                         <input type="hidden" name="destination" value="home">
                         <button type="submit" name="handoff" value="1">Switch to <bdi>{{ $children->first()->user->full_name }}</bdi></button>
@@ -61,7 +61,7 @@
             <h2 id="picker-title">Choose a child</h2>
             <p>Switching signs you out of Parent Space.</p>
             @foreach ($children as $child)
-                <form method="post" action="{{ route('family.child-access', $child) }}">
+                <form data-session-handoff method="post" action="{{ route('family.child-access', $child) }}">
                     @csrf
                     <input type="hidden" name="destination" value="home">
                     <button class="profile" type="submit" name="handoff" value="1">
@@ -77,5 +77,6 @@
             });
         </script>
     @endif
+    <script src="{{ asset('js/session-handoff.js') }}?v={{ filemtime(public_path('js/session-handoff.js')) }}" defer></script>
 </body>
 </html>

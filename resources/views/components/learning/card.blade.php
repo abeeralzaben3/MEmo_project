@@ -1,5 +1,5 @@
 @props(['activity', 'cardId'])
-@php($art = isset($activity['cover']) ? asset($activity['cover']) : asset('images/child-fluent/'.$activity['icon'].'.png'))
+@php($art = isset($activity['cover']) ? asset($activity['cover']) : asset(\App\Support\LearningCard::iconPath($activity['icon'])))
 <div class="learning-slot" data-learning-slot id="{{ $cardId }}">
     <article class="learning-tile learning-{{ $activity['tone'] }}">
         <button class="learning-header" type="button" aria-haspopup="dialog" aria-controls="{{ $cardId }}-details">

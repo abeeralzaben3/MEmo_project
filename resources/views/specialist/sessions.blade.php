@@ -9,19 +9,17 @@
 @include('specialist.start-session')
 <dialog class="sp-dialog" id="weekly-hours" aria-labelledby="hours-title" @if ($errors->hours->any() || session('hoursSaved')) data-open-on-load @endif>
     <div class="sp-section-heading">
-        <h2 id="hours-title">Weekly availability</h2>
+        <h2 id="hours-title">Weekly availability · Date selection</h2>
         <button class="sp-icon-button" data-close aria-label="Close">@include('specialist.icon', ['icon'=>'close'])</button>
     </div>
-    <p>Amman time · Each window repeats weekly in 30-minute slots. Removing hours keeps existing requests and bookings.</p>
+    <p>Amman time · Publish a date and time window in 30-minute slots. Only future slots appear to families. Existing weekly windows still repeat.</p>
     @if ($errors->hours->any())<p role="alert">{{ $errors->hours->first() }}</p>@endif
     @if (session('hoursSaved'))<p role="status">Availability updated.</p>@endif
     <form method="post" action="{{ route('specialist.sessions.availability') }}">
         @csrf
-        <label>Day<select name="day" required>
-            @foreach (['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as $day)
-                <option value="{{ strtolower($day) }}" @selected(old('day') === strtolower($day))>{{ $day }}</option>
-            @endforeach
-        </select></label>
+        <label>Date<input type="date" name="date" required
+            min="{{ now(\App\Models\Session::DISPLAY_TIMEZONE)->toDateString() }}"
+            value="{{ old('date', now(\App\Models\Session::DISPLAY_TIMEZONE)->toDateString()) }}"></label>
         <div class="sp-actions">
             <label>From<input type="time" name="start" required value="{{ old('start', '09:00') }}"></label>
             <label>To<input type="time" name="end" required value="{{ old('end', '12:00') }}"></label>
@@ -31,7 +29,7 @@
     @forelse ($hours as $window)
         <form class="sp-list-row" method="post" action="{{ route('specialist.sessions.availability') }}">
             @csrf
-            <strong>{{ ucfirst($window->day_of_week) }} · {{ substr($window->start_time,0,5) }} – {{ substr($window->end_time,0,5) }}</strong>
+            <strong>{{ $window->available_date ?: ucfirst($window->day_of_week).' (weekly)' }} · {{ substr($window->start_time,0,5) }} – {{ substr($window->end_time,0,5) }}</strong>
             <button class="sp-button sp-danger" name="remove" value="{{ $window->id }}">Remove</button>
         </form>
     @empty

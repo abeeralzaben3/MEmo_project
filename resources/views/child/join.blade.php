@@ -1,5 +1,5 @@
 @if ($familyMode)
-    <form method="post" action="{{ route('family.child-access', $child) }}">
+    <form data-session-handoff method="post" action="{{ route('family.child-access', $child) }}">
         @csrf
         <input type="hidden" name="destination" value="room">
         <input type="hidden" name="meeting" value="{{ $meeting->id }}">

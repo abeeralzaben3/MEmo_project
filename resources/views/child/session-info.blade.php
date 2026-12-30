@@ -7,14 +7,17 @@
     <div>
         <strong>{{ $item->title ?? 'Session with '.$item->specialist->user->full_name }}</strong>
         @if($item->title)<p>{{ $item->specialist->user->full_name }}</p>@endif
-        <p>{{ $local->format('M j, Y · g:i A') }} · {{ $item->duration_minutes }} min · {{ $item->attended_at && $item->status === 'confirmed' && $join ? 'In progress' : ucfirst($item->status) }}</p>
+        <p class="meeting-time"><time datetime="{{ $local->toIso8601String() }}">{{ $local->format($featured ? 'D, M j · g:i A' : 'M j, Y · g:i A') }}</time> · {{ $item->duration_minutes }} min</p>
+        @unless ($featured)
+            <span class="meeting-state state-{{ $item->status }}">{{ $join ? 'Ready to join' : ucfirst($item->status) }}</span>
+        @endunless
     </div>
     @if ($join)
         @include('child.join', ['meeting' => $item])
     @elseif ($featured)
-        <p>Join from {{ $local->copy()->subMinutes(5)->format('M j, g:i A') }} · Amman</p>
+        <p class="join-hint">Join from {{ $local->copy()->subMinutes(5)->format('M j, g:i A') }} · Amman</p>
     @elseif ($history && $item->status === 'completed')
-        <a class="session-star" href="{{ route('child.progress', $filters + ['date' => $local->toDateString(), 'session' => $item->id]) }}#evaluation-{{ $item->id }}">
+        <a class="session-star" aria-label="View evaluation for {{ $local->format('M j, g:i A') }}{{ $item->child_rating ? ', rating '.$item->child_rating.' out of 5' : '' }}" href="{{ route('child.progress', $filters + ['date' => $local->toDateString(), 'session' => $item->id]) }}#evaluation-{{ $item->id }}">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="{{ $item->child_rating ? '#ffbf1c' : 'none' }}"><path d="M12 2 15 8.4 22 9.3 17 14.3 18.2 21.5 12 18 5.8 21.5 7 14.3 2 9.3 9 8.4Z"/></svg>
             {{ $item->child_rating ? $item->child_rating.'/5' : ($familyMode ? 'View' : 'Rate session') }}
         </a>

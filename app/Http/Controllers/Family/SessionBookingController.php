@@ -20,7 +20,8 @@ class SessionBookingController
         $scope = new SpecialistScope($request->user());
         $data = $request->validateWithBag('hours', [
             'remove' => 'sometimes|required|integer',
-            'day' => 'required_without:remove|in:monday,tuesday,wednesday,thursday,friday,saturday,sunday',
+            'date' => 'sometimes|required|date_format:Y-m-d|after_or_equal:'.now(Session::DISPLAY_TIMEZONE)->toDateString(),
+            'day' => 'required_without_all:remove,date|in:monday,tuesday,wednesday,thursday,friday,saturday,sunday',
             'start' => 'required_without:remove|date_format:H:i',
             'end' => 'required_without:remove|date_format:H:i|after:start',
         ]);
@@ -34,12 +35,15 @@ class SessionBookingController
             if ($minutes < Session::BOOKING_DURATION || $minutes % Session::BOOKING_DURATION !== 0) {
                 throw ValidationException::withMessages(['end' => 'Use full 30-minute slots.'])->errorBag('hours');
             }
-            if ($specialist->availability()->where('is_available', true)->where('day_of_week', $data['day'])
+            $date = $data['date'] ?? null;
+            $day = $date ? strtolower(Carbon::parse($date)->englishDayOfWeek) : $data['day'];
+            if ($specialist->availability()->where('is_available', true)->where('day_of_week', $day)
+                ->when($date, fn ($q) => $q->where(fn ($q) => $q->whereNull('available_date')->orWhereDate('available_date', $date)))
                 ->where('start_time', '<', $data['end'].':00')->where('end_time', '>', $data['start'].':00')->exists()) {
                 throw ValidationException::withMessages(['start' => 'These hours overlap another window.'])->errorBag('hours');
             }
             $specialist->availability()->updateOrCreate([
-                'day_of_week' => $data['day'], 'start_time' => $data['start'].':00', 'end_time' => $data['end'].':00',
+                'day_of_week' => $day, 'available_date' => $date, 'start_time' => $data['start'].':00', 'end_time' => $data['end'].':00',
             ], ['is_available' => true]);
         }, 3);
         return back()->with('hoursSaved', true);

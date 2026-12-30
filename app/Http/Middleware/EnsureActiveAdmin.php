@@ -21,7 +21,18 @@ class EnsureActiveAdmin
             return redirect()->route('admin.login');
         }
 
-        abort_unless($user?->role === 'admin' && $user->status === 'active', 403);
+        if ($user?->role !== 'admin' || $user->status !== 'active') {
+            if ($request->expectsJson()) {
+                abort(403);
+            }
+
+            return match ($user?->role) {
+                'parent' => redirect()->route('family.space'),
+                'child' => redirect()->route('child.home'),
+                'specialist' => redirect()->route('specialist.dashboard'),
+                default => redirect()->route('landing'),
+            };
+        }
 
         $response = $next($request);
         if ($request->routeIs('admin.*')) {

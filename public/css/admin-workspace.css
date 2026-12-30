@@ -1,0 +1,28 @@
+.admin-layout { --memo-ink:#381651; --memo-muted:#705b83; color:var(--memo-ink); background:#f5f3f8; }
+.admin-layout .admin-sidebar { display:flex; flex-direction:column; gap:16px; background:#fff; border-right:1px solid #e4deeb; }
+.admin-layout .admin-brand { display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:.1em; color:var(--memo-ink); text-decoration:none; }
+.memo-admin-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:#42166a; color:white; font-size:22px; letter-spacing:-.06em; }
+.admin-brand small { background:#42166a; color:white; padding:4px 9px; border-radius:20px; font-size:10px; letter-spacing:.06em; }
+.memo-admin-person { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #e3dce9; border-radius:13px; background:#faf8fc; }
+.memo-admin-initial { display:grid; place-items:center; width:34px; height:34px; border-radius:9px; background:#ece3f6; font-weight:700; }
+.memo-admin-person strong,.memo-admin-person small { display:block; }
+.memo-admin-person small { color:var(--memo-muted); font-size:11px; }
+.memo-admin-nav-group { margin:12px 0 20px; }
+.memo-admin-nav-label { display:block; padding:5px 10px; color:var(--memo-muted); text-transform:uppercase; font-size:10px; font-weight:700; letter-spacing:.12em; }
+.memo-admin-nav-icon { display:inline-block; width:19px; text-align:center; color:#72528e; margin-right:5px; font-size:17px; }
+.admin-layout .admin-nav-link { border-radius:9px; }
+.admin-layout .admin-nav-link[aria-current] { background:#eee7f7; color:#42166a; }
+.memo-admin-logout { margin-top:auto; border-top:1px solid #e4deeb; padding:12px 4px 0; }
+.memo-admin-logout button { border:0; background:transparent; color:#a52c43; font:inherit; font-weight:700; cursor:pointer; padding:8px; }
+.admin-layout .admin-header { background:#fff; border-bottom:1px solid #e4deeb; }
+.admin-layout .admin-content { color:var(--memo-ink); }
+.admin-layout .memo-overview { gap:20px; }
+.memo-overview .dashboard-panel,.memo-overview .dashboard-metrics > div { border-radius:17px; border-color:#e4deeb; box-shadow:0 5px 20px #45205b0a; }
+@media(min-width:701px) {
+    .admin-layout .admin-sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; }
+}
+@media(max-width:700px) {
+    .admin-layout .admin-sidebar { gap:8px; height:auto; }
+    .memo-admin-nav-group { margin:4px 0; }
+    .memo-admin-person { display:none; }
+}

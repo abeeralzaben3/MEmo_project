@@ -15,18 +15,18 @@
 @include('child.navbar')
 <main class="memo-dashboard child-learning">
     <header class="learning-heading">
-        <img src="{{ asset('images/child-fluent/book.png') }}" width="68" height="68" alt="">
+        <img src="{{ asset('images/learning/book.png') }}" width="68" height="68" alt="">
         <div><h1>My Learning</h1><p>Explore, practice, and grow!</p></div>
     </header>
     <div class="learning-workspace">
         <section class="learning-panel" aria-label="Learning activities">
-            <details class="learning-calendar"><summary>{{ $date->format('l, M j') }} · Change date</summary>
+            <div class="learning-calendar">
                 @include('child.week-calendar', [
                 'calendarRoute' => 'child.learning',
                 'calendarLabel' => 'Learning calendar',
                 'filters' => $familyMode && $child ? ['child' => $child->id] : [],
             ])
-            </details>
+            </div>
             <div data-learning-grid @if ($focus) data-learning-focus="learning-task-{{ (int) $focus }}" @endif>
                 @foreach ($activities as $task)
                     @php
@@ -57,9 +57,16 @@
                             @endif
                         @elseif ($task['status'] === 'completed')
                             <p class="learning-done">✓ Activity completed</p>
-                        @elseif (!$activity['url'])
-                            <p>Join your specialist to do this activity together.</p>
-                            <a class="learning-action" href="{{ route('child.sessions', $familyMode && $child ? ['child' => $child->id] : []) }}">View session</a>
+                        @elseif (!$activity['url'] && filled($task['activity']['content_json']['question'] ?? null))
+                            @php($exercise = $task['activity']['content_json'])
+                            <fieldset class="learning-question">
+                                <legend dir="auto">{{ $exercise['question'] }}</legend>
+                                @foreach (($exercise['options'] ?? []) as $option)
+                                    @if (is_scalar($option))
+                                        <label><input type="radio" name="choice-{{ $task['id'] }}" @disabled($familyMode)> <bdi>{{ $option }}</bdi></label>
+                                    @endif
+                                @endforeach
+                            </fieldset>
                         @endif
                     </x-learning.card>
                 @endforeach

@@ -12,7 +12,7 @@ class BookingSlots
     public static function forChild(int $child, int $specialist): array
     {
         $hours = Availability::where('specialist_id', $specialist)->where('is_available', true)
-            ->orderBy('start_time')->get()->groupBy('day_of_week');
+            ->orderBy('start_time')->get();
         $today = now(Session::DISPLAY_TIMEZONE)->startOfDay();
         $busy = Session::whereIn('status', ['confirmed', 'pending'])
             ->where(fn ($q) => $q->where('child_id', $child)->orWhere('specialist_id', $specialist))
@@ -23,7 +23,9 @@ class BookingSlots
         $slots = [];
         for ($i = 0; $i < 28; $i++) {
             $day = $today->copy()->addDays($i);
-            foreach ($hours->get(strtolower($day->englishDayOfWeek), []) as $window) {
+            foreach ($hours->filter(fn ($window) => $window->available_date
+                ? $window->available_date === $day->toDateString()
+                : $window->day_of_week === strtolower($day->englishDayOfWeek)) as $window) {
                 $start = $day->copy()->setTimeFromTimeString($window->start_time);
                 $limit = $day->copy()->setTimeFromTimeString($window->end_time);
                 while (($end = $start->copy()->addMinutes(Session::BOOKING_DURATION))->lte($limit)) {

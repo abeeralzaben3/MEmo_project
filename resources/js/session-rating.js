@@ -3,6 +3,7 @@ import '../css/session-rating.css';
 export function revealSession() {
     const target = document.querySelector('[data-selected-session]');
     if (!target) return;
+    target.closest('dialog:not([open])')?.showModal();
     target.open = true;
     target.scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     target.querySelector('summary').focus({preventScroll:true});
@@ -39,7 +40,10 @@ document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#evaluation-"]');
     if (link) {
         const target = document.getElementById(link.hash.slice(1));
-        if (target) target.open = true;
+        if (target) {
+            target.closest('dialog:not([open])')?.showModal();
+            target.open = true;
+        }
     }
 });
 revealSession();

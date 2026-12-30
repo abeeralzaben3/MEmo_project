@@ -1,5 +1,6 @@
 @php
     $context = $familyMode && $child ? ['child' => $child->id] : [];
+    $weekLabel = $week->first()->format('M j').' – '.$week->last()->format('M j');
     $maxCompleted = max(1, $days->max('completed'));
 @endphp
 <div class="progress-summary">
@@ -12,17 +13,24 @@
             @endif
         </svg>
         <div><strong class="progress-number">{{ $percentage === null ? '—' : $percentage.'%' }}</strong>
-            <h2 id="overall-progress">Overall Progress</h2><p>{{ $completed }} of {{ $total }} assigned activities completed</p>
+            <h2 id="overall-progress">Overall Progress</h2><p>{{ $completed }} of {{ $total }} completed</p>
         </div>
     </section>
     <section class="memo-glass-card progress-card progress-peach">
         <span class="progress-trophy" aria-hidden="true">🏆</span>
-        <div><h2>{{ $completed ? 'You are doing great!' : 'Ready to get started?' }}</h2><p>{{ $completed ? 'Keep learning and growing!' : 'Every activity is a chance to learn.' }}</p></div>
+        <div><strong class="progress-number">{{ $days->sum('completed') }}</strong>
+            <h2>Tasks done</h2><p>{{ $weekLabel }}</p></div>
     </section>
     <section class="memo-glass-card progress-card progress-mint">
         <img src="{{ asset('images/child-fluent/medal.png') }}" alt="" width="92" height="92">
-        <div><strong class="progress-number">{{ $achievementCount }}</strong><h2>Achievements</h2></div>
+        <div><strong class="progress-number">{{ $achievementCount }}</strong><h2>Achievements</h2><p>All time</p></div>
     </section>
+    <button type="button" class="memo-glass-card progress-card progress-visit" aria-haspopup="dialog" aria-controls="session-evaluations" data-evaluation-open>
+        <img src="{{ asset('images/child-fluent/video.png') }}" alt="" width="56" height="56">
+        <span><strong class="evaluation-label">Session Evaluation</strong>
+            <span class="evaluation-date">{{ $date->format('M j') }} · {{ $sessions->count() }} {{ str('session')->plural($sessions->count()) }}</span>
+        </span>
+    </button>
 </div>
 
 <div class="progress-main-grid">
@@ -56,7 +64,7 @@
             @endphp
             <details class="progress-row">
                 <summary>
-                    <img src="{{ asset('images/child-fluent/'.$card['icon'].'.png') }}" alt="">
+                    <img src="{{ asset(\App\Support\LearningCard::iconPath($card['icon'])) }}" alt="">
                     <span><strong>{{ $card['title'] }}</strong><small>{{ $task['activity']['domain'] ?? $card['type'] }}</small></span>
                     @if ($accuracy !== null)
                         <meter class="progress-task-meter" min="0" max="100" value="{{ $accuracy }}" aria-label="Recorded score percentage"></meter>
@@ -103,8 +111,12 @@
                 @endforeach
             </ul>
         </section>
-        <section class="memo-glass-card progress-card progress-peach" aria-labelledby="session-evaluation">
+    </div>
+</div>
+<dialog class="evaluation-popup" id="session-evaluations" aria-labelledby="session-evaluation">
+            <form method="dialog"><button aria-label="Close" type="submit">×</button></form>
             <h2 id="session-evaluation"><img src="{{ asset('images/child-fluent/video.png') }}" alt="">Video Session Evaluation</h2>
+            <p>{{ $date->format('l, F j, Y') }}</p>
             @forelse ($sessions as $item)
                 <details class="progress-row progress-session" id="evaluation-{{ $item->id }}" @if(request()->integer('session') === $item->id) open data-selected-session @endif>
                     <summary>
@@ -130,6 +142,4 @@
             @empty
                 <p class="progress-empty">No video sessions on this date.</p>
             @endforelse
-        </section>
-    </div>
-</div>
+</dialog>

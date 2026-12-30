@@ -10,7 +10,7 @@ class ActivityDraft
 {
     private const TOPICS = [
         'counting'=>'123', 'letters'=>'ABC', 'animals'=>'🐼', 'art'=>'🎨',
-        'science'=>'🔬', 'memory'=>'🧠', 'shapes'=>'🔷', 'music'=>'🎵',
+        'geography'=>'🌍', 'science'=>'🔬', 'memory'=>'🧩', 'difference'=>'🔎', 'shapes'=>'🔷', 'music'=>'🎵',
         'reading'=>'📚', 'emotions'=>'😊', 'space'=>'🚀', 'nature'=>'🌱',
         'puzzle'=>'🧩', 'sports'=>'⚽', 'time'=>'⏰', 'food'=>'🍎',
     ];
@@ -41,17 +41,9 @@ class ActivityDraft
         ])->passes(), 502, 'Incomplete Qwen draft. Please generate again.');
 
         // Prefer explicit subjects when the model misclassifies the illustration.
-        foreach ([
-            'space'=>'solar system|planet|space|فضاء|كواكب|الشمسية',
-            'counting'=>'counting|numbers|أرقام|العدّ',
-            'shapes'=>'shapes|أشكال',
-            'letters'=>'alphabet|letters|حروف',
-        ] as $topic=>$pattern) {
-            if (preg_match("/($pattern)/iu", $data['title'])) {
-                $draft['topic'] = $topic;
-                break;
-            }
-        }
+        $draft['topic'] = preg_match('/solar system|planet|space|فضاء|كواكب|الشمسية/iu', $data['title'])
+            ? 'space'
+            : (\App\Support\LearningCard::topic($data['title']) ?? $draft['topic']);
 
         return array_intersect_key($draft, array_flip($fields)) + [
             'image_alt'=>$draft['topic'].' '.$data['type'],
@@ -67,6 +59,22 @@ class ActivityDraft
             'game'=>['#8650df','✦'],
         };
         $symbol = self::TOPICS[$topic];
+        $icon = match ($topic) {
+            'counting' => 'math', 'difference' => 'find', 'memory' => 'memory',
+            'letters', 'reading' => 'book', 'geography' => 'globe', 'art' => 'palette',
+            'shapes', 'puzzle' => 'shapes', 'science' => 'science',
+            default => null,
+        };
+        if ($icon) {
+            $image = base64_encode(file_get_contents(public_path(\App\Support\LearningCard::iconPath($icon))));
+            return <<<SVG
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                <title>$topic $type $symbol</title>
+                <image width="400" height="400" href="data:image/png;base64,$image" preserveAspectRatio="xMidYMid meet"/>
+            </svg>
+            SVG;
+        }
+
         return <<<SVG
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
           <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="$color" stop-opacity=".45"/></linearGradient></defs>

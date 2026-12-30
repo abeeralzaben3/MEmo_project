@@ -68,6 +68,7 @@ class SessionController
         return response()->json(['call' => $session ? [
             'id' => $session->id,
             'caller' => $session->specialist->user->full_name,
+            'expires_at' => $session->ring_until->getTimestamp(),
             'accept_url' => route('child.sessions.accept', $session->id),
         ] : null])->header('Cache-Control', 'no-store');
     }

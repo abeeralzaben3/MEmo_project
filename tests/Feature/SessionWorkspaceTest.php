@@ -76,6 +76,7 @@ class SessionWorkspaceTest extends TestCase
         foreach (['availability', 'parent_child', 'specialist_link_requests'] as $table) {
             (require glob(database_path("migrations/*_create_{$table}_table.php"))[0])->up();
         }
+        (require database_path('migrations/2026_12_28_000001_add_date_to_availability.php'))->up();
         $parent = User::factory()->create(['role'=>'parent','status'=>'active']);
         $parent->children()->attach(1);
         $date = now(Session::DISPLAY_TIMEZONE)->addDays(2)->setTime(10, 0);
@@ -104,6 +105,15 @@ class SessionWorkspaceTest extends TestCase
         $this->actingAs($parent)->post($post, $booking)->assertSessionHasNoErrors();
         $this->actingAs($this->teacher)->post(route('specialist.sessions.booking-review', 3), ['decision'=>'confirm'])->assertRedirect();
         $this->assertDatabaseHas('sessions', ['id'=>3,'status'=>'confirmed']);
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2030-05-15 09:00', Session::DISPLAY_TIMEZONE));
+        DB::table('availability')->update(['is_available' => false]);
+        $today = now(Session::DISPLAY_TIMEZONE)->toDateString();
+        $this->actingAs($this->teacher)->post($url, ['date'=>$today,'start'=>'10:00','end'=>'11:00'])
+            ->assertSessionHasNoErrors();
+        $slots = \App\Support\BookingSlots::forChild(1, 1);
+        $this->assertArrayHasKey($today.'T10:00', $slots);
+        $this->assertArrayNotHasKey(now(Session::DISPLAY_TIMEZONE)->addWeek()->toDateString().'T10:00', $slots);
+        $this->travelBack();
         $this->post($url, ['remove'=>1])->assertSessionHasNoErrors();
         $this->assertSame([], \App\Support\BookingSlots::forChild(1, 1));
         $this->assertDatabaseHas('sessions', ['id'=>3,'status'=>'confirmed']);

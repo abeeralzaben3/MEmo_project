@@ -24,16 +24,33 @@
         @vite('resources/js/admin/DashboardPage.jsx')
     @endif
     <link rel="stylesheet" href="{{ asset('css/card-feedback.css') }}?v={{ filemtime(public_path('css/card-feedback.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-workspace.css') }}?v={{ filemtime(public_path('css/admin-workspace.css')) }}">
 </head>
 <body data-login="{{ route('admin.login', [], false) }}">
 <div class="admin-layout">
     <aside class="admin-sidebar">
-        <a class="admin-brand" href="{{ route('admin.dashboard') }}">Memo</a>
+        <a class="admin-brand" href="{{ route('admin.dashboard') }}"><span class="memo-admin-mark">m.</span> MEMO <small>ADMIN</small></a>
+        <div class="memo-admin-person">
+            <span class="memo-admin-initial">{{ mb_substr($account->full_name, 0, 1) }}</span>
+            <span><strong>{{ $account->full_name }}</strong><small>Platform administrator</small></span>
+        </div>
         <nav aria-label="Administration">
-            @foreach($pages as $key=>$label)
-                <a class="admin-nav-link" href="{{ route('admin.'.$key) }}" @if($current==='admin.'.$key) aria-current="page" @endif>{{ $label }}</a>
+            @foreach(['Overview'=>['dashboard'], 'Management'=>['accounts','specialists','children'], 'Operations'=>['assignment-review','subscriptions']] as $group=>$keys)
+                <div class="memo-admin-nav-group">
+                <span class="memo-admin-nav-label">{{ $group }}</span>
+                @foreach($keys as $key)
+                    <a class="admin-nav-link" href="{{ route('admin.'.$key) }}" @if($current==='admin.'.$key) aria-current="page" @endif>
+                        <span class="memo-admin-nav-icon" aria-hidden="true">{{ ['dashboard'=>'▦','accounts'=>'♙','specialists'=>'◇','children'=>'♧','assignment-review'=>'☑','subscriptions'=>'▤'][$key] }}</span>
+                        {{ $pages[$key] }}
+                    </a>
+                @endforeach
+                </div>
             @endforeach
         </nav>
+        <form class="memo-admin-logout" data-session="logout" action="{{ route('logout', [], false) }}" method="post" data-next="{{ route('admin.login', [], false) }}">
+            @csrf
+            <button>Log out</button><span role="alert"></span>
+        </form>
     </aside>
     <div class="admin-workspace">
         <header class="admin-header admin-header-content">
@@ -54,11 +71,6 @@
                 <summary><span class="avatar">{{ mb_substr($account->full_name,0,1) }}</span>{{ $account->full_name }} ▾</summary>
                 <div class="menu">
                     <a href="{{ route('admin.profile') }}">My Profile</a>
-                    <form data-session="logout" action="{{ route('logout', [], false) }}" method="post" data-next="{{ route('admin.login', [], false) }}">
-                        @csrf
-                        <button>Log out</button>
-                        <span role="alert"></span>
-                    </form>
                 </div>
             </details>
             </div>

@@ -22,6 +22,8 @@ use App\Http\Controllers\Specialist\SessionController;
 use App\Http\Controllers\Specialist\LinkRequestController;
 use App\Http\Middleware\EnsureActiveAdmin;
 
+Route::redirect('/', '/landing');
+
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('login');

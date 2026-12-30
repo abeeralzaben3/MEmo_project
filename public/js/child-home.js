@@ -1,36 +1,3 @@
-const rating = document.querySelector('[data-child-rating]');
-if (rating) {
-    const key = `memo.child.checkin.${rating.dataset.child}.${rating.dataset.today}`;
-    const save = rating.querySelector('button');
-    const status = rating.querySelector('[role="status"]');
-    let saved;
-    try {
-        saved = localStorage.getItem(key);
-        for (const option of rating.elements.rating) {
-            option.checked = option.value === saved;
-        }
-        if (rating.elements.rating.value) status.textContent = 'Check-in saved on this device.';
-    } catch {
-        status.textContent = 'Check-ins cannot be stored on this device.';
-    }
-    rating.addEventListener('change', () => {
-        save.disabled = rating.elements.rating.value === saved;
-        status.textContent = '';
-    });
-    rating.addEventListener('submit', (event) => {
-        event.preventDefault();
-        try {
-            const value = rating.elements.rating.value;
-            localStorage.setItem(key, value);
-            saved = value;
-            save.disabled = true;
-            status.textContent = 'Check-in saved on this device.';
-        } catch {
-            status.textContent = 'Could not save your check-in. Try again.';
-        }
-    });
-}
-
 const session = document.querySelector('[data-child-incoming-url]');
 if (session) {
     const pill = document.querySelector('[data-child-call-pill]');

@@ -16,7 +16,7 @@ export function sessionTools({element, room, query, call, change, refresh, state
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
     let participants = {};
-    let activeTrack, hideCursor, lastMove = 0, joined, verified = false, checking = false;
+    let activeTrack, hideCursor, lastMove = 0, verified = false, checking = false, ticks = 0;
 
 
     function render() {
@@ -75,13 +75,12 @@ export function sessionTools({element, room, query, call, change, refresh, state
         if (pub.source === Track.Source.ScreenShare) clearScreen(activeTrack);
     });
     room.on(RoomEvent.TrackUnsubscribed, clearScreen);
-    room.on(RoomEvent.Disconnected, () => { clearScreen(activeTrack); joined = null; render(); });
-    room.on(RoomEvent.Connected, () => { joined = Date.now(); });
+    room.on(RoomEvent.Disconnected, () => { clearScreen(activeTrack); render(); });
     const clock = setInterval(() => {
-        if (!joined) return;
-        const seconds = Math.floor((Date.now() - joined) / 1000);
+        const started = state()?.started_at;
+        const seconds = started ? Math.max(0, Math.floor(Date.now() / 1000 - started)) : 0;
         query('[data-call-clock]').textContent = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2,'0')).join(':');
-        if (teacher && connected() && !verified && !checking && seconds % 8 === 1 && room.remoteParticipants.size) {
+        if (teacher && connected() && !verified && !checking && ++ticks % 5 === 0 && room.remoteParticipants.size) {
             checking = true;
             call(element.dataset.attendanceUrl,'POST',{}).then(data => {
                 verified = data.attended;

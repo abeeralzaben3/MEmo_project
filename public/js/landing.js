@@ -41,87 +41,28 @@ for (const section of landing.querySelectorAll('[data-tabs]')) {
     });
 }
 
-// Activity previews run locally and never write to a child's record.
-function shuffled(values) {
-    const items = [...values];
-    for (let i = items.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [items[i], items[j]] = [items[j], items[i]];
-    }
-    return items;
-}
-for (const card of landing.querySelectorAll('[data-game]')) {
-    const board = card.querySelector('.tour-board');
-    const status = card.querySelector('[role=status]');
-    const signup = card.querySelector('[data-auth-open]');
-    const instruction = status.textContent;
-    function option(label, action) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = label;
-        button.addEventListener('click', () => action(button));
-        board.append(button);
-        return button;
-    }
-    function finish() {
-        status.textContent = 'Great job! You did it.';
-        board.replaceChildren();
-        option('Play again', start).focus({preventScroll:true});
-        signup.hidden = false;
-    }
-    function start() {
-        board.replaceChildren();
-        signup.hidden = true;
-        status.textContent = instruction;
-        if (card.dataset.game === 'memory') {
-            let first, locked = false;
-            shuffled(['☀','★','☀','★']).forEach((symbol,i) => {
-                const tile = option('?', button => {
-                    if (locked || first === button) return;
-                    button.textContent = symbol;
-                    button.removeAttribute('aria-label');
-                    if (!first) { first = button; return; }
-                    locked = true;
-                    const match = first.textContent === symbol;
-                    status.textContent = match ? 'A match!' : 'Look again. Try another pair.';
-                    setTimeout(() => {
-                        if (match) return finish();
-                        for (const item of [first,button]) {
-                            item.textContent = '?';
-                            item.setAttribute('aria-label',item.dataset.label);
-                        }
-                        first = null;
-                        locked = false;
-                    },850);
-                });
-                tile.dataset.label = 'Flip card ' + (i + 1);
-                tile.setAttribute('aria-label', tile.dataset.label);
-            });
-        } else if (card.dataset.game === 'math') {
-            const count = 2 + Math.floor(Math.random()*4);
-            const stars = document.createElement('strong');
-            stars.textContent = '★ '.repeat(count);
-            stars.setAttribute('aria-label',count+' stars');
-            board.append(stars);
-            shuffled([count-1,count,count+1]).forEach(n => option(n, () => {
-                if (n === count) finish();
-                else status.textContent = 'Count each star once. Try again!';
-            }));
+// Touch screens need a preview tap before the shared login handler runs.
+const activityCards = landing.querySelectorAll('.activity-flip');
+document.addEventListener('pointerdown', event => {
+    activityCards.forEach(card => {
+        if (!card.contains(event.target)) card.classList.remove('is-flipped');
+    });
+});
+activityCards.forEach(card => {
+    let previewTap = false;
+    card.addEventListener('pointerdown', event => {
+        previewTap = event.pointerType !== 'mouse' && !card.classList.contains('is-flipped');
+    });
+    card.addEventListener('click', event => {
+        if (previewTap && event.detail > 0) {
+            event.stopImmediatePropagation();
+            card.classList.add('is-flipped');
         } else {
-            const order = ['Wet hands','Soap & scrub','Rinse','Dry'];
-            let next = 0;
-            shuffled(order).forEach(label => option(label, button => {
-                if (order[next] !== label) { status.textContent = 'Try again. Next, ' + order[next].toLowerCase() + '.'; return; }
-                button.disabled = true;
-                button.textContent = '✓ ' + label;
-                if (++next === order.length) finish();
-                else status.textContent = 'Good! What comes next?';
-            }));
+            card.classList.remove('is-flipped');
         }
-        board.querySelector('button').focus({preventScroll:true});
-    }
-    board.querySelector('button').addEventListener('click', start);
-}
+        previewTap = false;
+    });
+});
 
 // Only run the illustration while its step is visible.
 if (!reducedMotion && 'IntersectionObserver' in window) {
